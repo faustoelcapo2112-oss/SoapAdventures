@@ -3,7 +3,7 @@
 <html lang="es"><head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" name="viewport"/>
 <!-- Recuperación de caché: limpia únicamente el service worker de esta aplicación. -->
-<title>Soap Adventures v.8.52 (Rust)</title>
+<title>Soap Adventures v.8.62 (Rust)</title>
 <meta content="#e879a0" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <meta content="yes" name="mobile-web-app-capable"/>
@@ -230,7 +230,7 @@ button:active{filter:brightness(.97)}
 .gbox{border-radius:26px!important}
 #msg>div:after{width:25px;height:25px;right:15px;bottom:13px}
 #guide .gbox h2,#cpanel .gbox h2,#settings .gbox h2{padding:7px 34px 9px;border-radius:14px;background:linear-gradient(90deg,rgba(255,213,226,.78),rgba(255,240,245,.45));color:#8a3658}
-#msg #box:before{content:'SOAP ADVENTURES  •  BUBBLE SURVIVAL  •  v.8.52';color:#d64c7b;letter-spacing:1.8px}
+#msg #box:before{content:'SOAP ADVENTURES  •  BUBBLE SURVIVAL  •  v.8.62';color:#d64c7b;letter-spacing:1.8px}
 #msg .mbtns button:first-child{background:linear-gradient(135deg,#f77da2,#df4778);box-shadow:0 5px 0 #bd456c,0 9px 17px rgba(205,61,111,.2)}
 #msg .mbtns button:not(:first-child),#setbody button,#msg .dopt button{background:linear-gradient(180deg,#fff 0%,#f7edf2 100%)}
 #pick{background:radial-gradient(circle at 12% 18%,rgba(129,224,243,.25) 0 7px,transparent 9px),radial-gradient(circle at 88% 78%,rgba(129,224,243,.22) 0 10px,transparent 12px),rgba(39,29,49,.66)}
@@ -564,8 +564,8 @@ body:has(#msg .home-shell) #gear,body:has(#msg .home-shell) #ver{display:none!im
 
 </head><body>
 <canvas id="c"></canvas><canvas id="fx"></canvas><div aria-live="polite" id="gameToast" role="status"></div>
-<div id="ver">v.8.52</div>
-<div id="guide"><div class="gbox"><h2>Gu&iacute;a del juego</h2><div class="gbody"><h3>&Iacute;ndice</h3><p>📌 Secciones principales desplegables: </p><details class="guide-major"><summary>🎮 MODOS Y COMBATE</summary><details class="guide-sub"><summary>1. Modos de juego</summary><p><b>Defensa:</b> sobreviv&iacute; a oleadas infinitas y jefes programados. <b>Aventura:</b> avanz&aacute; por fases con jefes y recompensas. <b>Creativo:</b> prob&aacute; virus, jefes, powers y modificadores sin l&iacute;mites habituales. Las variantes creativas permiten elegir Aventura o Defensa.</p></details><details class="guide-sub"><summary>2. Virus y jefes de partida</summary><p>Los virus tienen comportamientos y estad&iacute;sticas diferentes. Los virus comunes pueden desarrollar tres personalidades: <b>Cobarde</b> (busca valientes para usarlos como cobertura y flanquea para atacar por detr&aacute;s), <b>Calculador</b> (te rodea y busca un &aacute;ngulo) y <b>Valiente</b> (te persigue con m&aacute;s decisi&oacute;n). Cada virus conserva su personalidad durante la partida. Los divisores se multiplican al ser derrotados y los m&eacute;dicos curan a otros virus. En los combates especiales de &Eacute;bola y Peste Negra aumenta la aparici&oacute;n de virus especiales, con mayor peso de los Divisores. La Peste Negra tiene 2400 de vida: empieza con 10 virus y cada 30 segundos duplica un porcentaje de los virus vivos igual a 100 menos su porcentaje de vida restante; por ejemplo, con el jefe al 50% de vida, copia el 50% de los virus. Las copias conservan la vida actual y m&aacute;xima del original. En ese combate aparecen m&aacute;s Divisores, Doble tiro y Multidisparo. Los jefes de partida aparecen durante las partidas. La secci&oacute;n <b>BOSSES</b> re&uacute;ne combates especiales independientes.</p></details><details class="guide-sub"><summary>BOSSES</summary><p>Los <b>jefes</b> aparecen durante las partidas. Los <b>BOSSES</b> son combates especiales elegibles desde el menú. El primer daño que reciba un BOSS, venga del jabón, de un virus, de un power, de una explosión o de cualquier otra fuente, despierta el combate y activa la persecución de los jefes que no tengan una mecánica de evasión. Las invocaciones tienen funciones concretas: atacar, bloquear disparos, proteger al jefe o modificar el campo de batalla. La presión aumenta con las etapas; los primeros combates conservan menos vida y menos invocaciones que los posteriores.</p><p><b>🦟 Dengue:</b> jefe inicial y más accesible. Persigue al jabón y genera larvas que, si no las eliminás a tiempo, se transforman en mosquitos veloces que buscan alcanzarte y quitarte un modificador positivo.</p><p><b>🫁 Tuberculosis:</b> dos bacilos comparten la barra de vida. Persiguen al jugador y emiten ondas de tos; en las fases posteriores las ondas son más numerosas y frecuentes.</p><p><b>🦠 Malaria:</b> está protegida dentro de un glóbulo rojo. Invoca mini-parásitos durante el combate y también puede generarlos al recibir impactos. En la fase final el glóbulo se rompe, Malaria se aleja y aumenta la cantidad de mini-parásitos.</p><p><b>🦠 Gripe Española:</b> persigue al jugador y libera ondas circulares periódicas. Las ondas se aceleran y amplían en las fases avanzadas; atravesarlas aplica un debilitamiento temporal.</p><p><b>🧫 Viruela:</b> intenta escapar del jabón. Cada cambio de etapa le crea una cápsula defensiva con vida propia: dañarla no reduce la vida del BOSS ni reinicia su reloj de regeneración. Sus pústulas orbitan para proteger la cápsula e interceptar disparos. Si pasan 10 segundos sin daño directo al virión, recupera vida gradualmente.</p><p><b>🧬 Ébola:</b> persigue al jugador y ataca con el cuerpo y la cola. Sus ventanas de recuperación permiten infligir daño adicional; mantener presión evita que recupere demasiado.</p><p><b>☠️ Peste Negra:</b> mantiene colonias alrededor de sí y duplica parte de los virus vivos cada 30 segundos. Cuanta menos vida conserva, mayor es el porcentaje que duplica.</p><p><b>☣️ Rabia:</b> persigue con embestidas anunciadas por pausas breves. En etapas avanzadas aumenta la frecuencia de las cargas y aparecen señuelos.</p><p><b>🧬 SIDA:</b> persigue protegido por partículas que orbitan a su alrededor. Destruirlas reduce la protección; si todas desaparecen, puede reconstruir la cubierta tras un intervalo.</p><p><b>🧫 COVID-19:</b> excepción de evasión: busca alejarse del jabón y convoca defensores cada vez más resistentes y variados. Las últimas fases aumentan el número simultáneo y pueden incluir Glotones Supremos, Tanques, Reyes Divisores y Bombarderos.</p><p><b>🧬 Cáncer:</b> persigue al jugador y genera células hijas. Mientras haya células vivas, el BOSS regenera vida; eliminarlas corta esa recuperación. Las fases posteriores aumentan el ritmo y la resistencia de las células.</p><p><b>🧠 ECJ:</b> persigue y lanza fragmentos priónicos veloces. Al llegar al 70% de vida se divide en tres fragmentos independientes y la vida restante se reparte entre ellos.</p><p><b>🟢 Gripe Verde:</b> persigue de forma agresiva, contagia virus normales cercanos y genera infectados rápidos, cargadores y brutos. La cantidad simultánea está limitada, pero crece con cada fase.</p><p>C&aacute;ncer cierra la cadena principal. Al vencerlo desbloque&aacute;s los dos BOSSES FINALES, ECJ y Gripe Verde.</p></details><details class="guide-sub"><summary>BOSS especial: COVID-19</summary><p>1500 de vida y dificultad Dif&iacute;cil. Al principio y durante varias fases intenta alejarse del jab&oacute;n cada vez m&aacute;s. Invoca defensores desde el primer momento y en las cinco fases: cada vez con m&aacute;s frecuencia y variedad, con topes de invocados activos por fase. En las fases finales puede traer Glotones Supremos, Tanques, Reyes Divisores y Bombarderos. Al vencerlo desbloque&aacute;s 💎 Regalo y el combate contra C&aacute;ncer.</p></details><details class="guide-sub"><summary>BOSS especial: SIDA</summary><p>Combate similar a Rabia, con un jefe de 1700 de vida (con el da&ntilde;o reducido a la mitad y la cubierta protectora, aguanta bastante m&aacute;s de lo que parece). Los virus no reciben potenciadores. Empez&aacute;s con 3 vidas y las estad&iacute;sticas positivas del jugador se reducen a la mitad. Los efectos temporales conservan su duraci&oacute;n, pero tienen la mitad de efecto. Multidisparo y Doble tiro no se reducen; Multidisparo tiene un m&aacute;ximo de nivel 2. El da&ntilde;o puede ser de 0,5.</p></details><details class="guide-sub"><summary>BOSSES FINALES &middot; v.8.52</summary><p><b>🧠 Enfermedad de Creutzfeldt-Jakob (ECJ):</b> 4500 HP. Un jefe pri&oacute;nico que lanza fragmentos da&ntilde;inos. Al llegar al 70% de vida se desorganiza y se divide en tres fragmentos independientes; la vida restante se reparte seg&uacute;n el tama&ntilde;o de cada parte y la suma se conserva.</p><p><b>🟢 Gripe Verde &middot; Left 4 Dead:</b> 4200 HP. Una infecci&oacute;n agresiva inspirada en los infectados zombi: persigue al jab&oacute;n, contagia virus normales cercanos y genera infectados r&aacute;pidos, resistentes y especiales. Las oleadas tienen un l&iacute;mite simult&aacute;neo para que el combate siga siendo posible.</p><p>Ambos se desbloquean al derrotar a los 11 BOSSES anteriores, incluido C&aacute;ncer.</p></details><details class="guide-sub"><summary>C&oacute;mo se juega</summary><p>Sos el jab&oacute;n del centro. Toc&aacute; o arrastr&aacute; el dedo para lanzar burbujas hacia ese lugar. Cada burbuja hace 1 de da&ntilde;o base.</p><p><b>Munici&oacute;n:</b> la barra de burbujas empieza con 14 (F&aacute;cil), 12 (Medio), 10 (Dif&iacute;cil) u 8 (Hardcore) disparos, en Defensa y en Aventura. Cada acci&oacute;n de disparo cobra munici&oacute;n una sola vez, aunque genere varias burbujas: Doble tiro, Multidisparo, Doble carga y Disparo trasero no multiplican el coste por cantidad de proyectiles. Si dispar&aacute;s repetidamente a m&aacute;xima velocidad, el coste por acci&oacute;n puede subir hasta 3 unidades; ese aumento depende de la cadencia, no de cu&aacute;ntas burbujas produce cada acci&oacute;n. Se recarga sola, despacio. Mantener apretado, Dash y R&aacute;pido gastan 20% menos; Cadencia eterna gasta 10% menos por nivel. Burbujas grandes y Cadencia eterna suman capacidad: +1 segmento por nivel (m&aacute;x. 24). Creativo tiene munici&oacute;n ilimitada.</p><p><b>Jugar</b> abre Aventura, que es el modo principal. <b>Defensa</b> abre el modo cl&aacute;sico de supervivencia. En <b>Creativo</b> pod&eacute;s elegir Aventura creativa o Defensa creativa.</p><p>Empez&aacute;s con 5 corazones (1 en Hardcore). Si un virus normal te toca, perd&eacute;s 1 coraz&oacute;n y ese virus desaparece. La explosi&oacute;n elimina virus normales cercanos, pero no da&ntilde;a a los jefes. Despu&eacute;s de recibir da&ntilde;o ten&eacute;s 1,3 s de invulnerabilidad.</p><p>Los powers aparecen aproximadamente cada 5&ndash;8 s en Dif&iacute;cil y permanecen 3 s en pantalla: toc&aacute; uno antes de que desaparezca. La probabilidad de encontrar powers dorados se redujo un 25%; los exclusivos dorados son todav&iacute;a m&aacute;s raros y aparecen con una frecuencia reducida adicional del 78%. Los exclusivos dorados tienen un &aacute;rea de recogida m&aacute;s peque&ntilde;a: hay que tocar m&aacute;s cerca del centro o pasar m&aacute;s precisamente sobre ellos.</p><p><b>🚫 ANTI-VIRUS:</b> cada nivel agrega da&ntilde;o seg&uacute;n la cantidad de virus normales vivos que est&eacute;n a menos de 460 unidades del jab&oacute;n. Los jefes y BOSSES nunca suman al contador; los virus que est&eacute;n lejos tampoco cuentan.</p><p><b>✨ Dorados exclusivos:</b> Mosquito aliado, C&aacute;psula, ANTI-VIRUS, UP y Regalo. Son powers especiales y su recogida requiere mayor precisi&oacute;n que la de un power común.</p></details><details class="guide-sub"><summary>Virus normales y dificultad creciente</summary><p>Los virus normales aparecen con una cantidad aleatoria de vida entre un tercio de la vida m&aacute;xima (redondeado hacia abajo) y la vida m&aacute;xima. Esta escala aumenta con el tiempo y m&aacute;s r&aacute;pidamente despu&eacute;s del tercer jefe. Cuanta m&aacute;s vida tienen al aparecer, m&aacute;s lentos se mueven. En Defensa, despu&eacute;s del quinto jefe, el escalado se vuelve mucho m&aacute;s agresivo: aumenta la vida y velocidad, aparecen m&aacute;s virus especiales y pueden surgir mutaciones inspiradas en la Gripe Verde (corredores, cargadores y brutos) y fragmentos pri&oacute;nicos veloces inspirados en la ECJ.</p><p>Al vencer un jefe que da recompensa, los virus que ya est&aacute;n en pantalla aumentan su vida actual y m&aacute;xima. Desde el cuarto jefe recompensado, ese aumento pasa a ser mucho mayor. La velocidad de los virus normales aumenta un 8% por jefe. Tambi&eacute;n aparece +1 virus por tanda por cada jefe posterior al primero.</p><p>Las tandas aparecen cada vez m&aacute;s seguido con el tiempo. Despu&eacute;s de los primeros 60 s, algunas tandas pueden traer un virus adicional. Desde el tercer jefe programado, los virus comunes y especiales aparecen un poco m&aacute;s r&aacute;pido; los jefes invocados por powers no cuentan para este avance.</p><p>🏎️ <b>Veloz:</b> aparece desde el inicio, tiene 1 de vida y se mueve un 50% m&aacute;s r&aacute;pido que un virus normal.</p></details><details class="guide-sub"><summary>Virus especiales</summary><p>Empiezan a poder aparecer despu&eacute;s de vencer al primer jefe recompensado. Su frecuencia aumenta con el tiempo y con los jefes vencidos. El Todo Divisor reci&eacute;n puede aparecer desde el segundo jefe recompensado.</p><p>🧫 <b>Divisor:</b> al morir se divide en 2 virus normales.</p><p>🪺 <b>Padre Divisor:</b> al morir da 2 Divisores, que luego se dividen en 4 normales.</p><p>🪆 <b>Todo Divisor:</b> al morir da 3 Padres Divisores; toda la cadena genera 21 virus en total.</p><p>🩺 <b>M&eacute;dico:</b> huye de vos y cura 1 de vida cada 1,2 s al virus o jefe herido m&aacute;s necesitado dentro de su alcance. No se cura a s&iacute; mismo y no te ataca.</p><p>🐷 <b>Glot&oacute;n:</b> cada burbuja tiene un 33% de probabilidad independiente de ser absorbida. Si la absorbe, no recibe da&ntilde;o y se cura esa misma cantidad.</p><p>💣 <b>Bombardero:</b> puede aparecer como virus especial y tambi&eacute;n lo invoca el jefe Bombardero. Al morir explota: elimina virus normales cercanos y te da&ntilde;a si est&aacute;s cerca. El escudo te protege; la explosi&oacute;n no elimina jefes.</p></details><details class="guide-sub"><summary>Jefes de partida</summary><p>En Aventura, la secuencia de jefes es Tanque, Bacteri&oacute;fago, Rey Divisor, Glot&oacute;n Supremo y Bombardero; luego se repite con m&aacute;s vida. Al derrotar al Bacteri&oacute;fago, durante 15 s los virus actuales y los que aparezcan ganan +50% de vida, +25% de velocidad y &minus;10% de tama&ntilde;o. Durante ese intervalo tambi&eacute;n aumenta un 10% la aparici&oacute;n de virus especiales.</p><p>En Defensa, en F&aacute;cil aparece un jefe cada 60 s, en Medio cada 45 s y en Dif&iacute;cil y Hardcore cada 30 s. El primero siempre es normal. Desde el segundo, se sortea: Normal 45%, Rey Divisor 15%, Glot&oacute;n Supremo 15%, Tanque 15% y Bombardero 10%. Desde el quinto jefe programado aparecen dos juntos; derrotar a ambos cuenta como un solo jefe. Los jefes invocados por powers no cuentan para llegar al quinto.</p><p>La vida del jefe depende de la vida m&aacute;xima de los virus normales: Normal, Rey Divisor y Glot&oacute;n Supremo tienen &times;2,5; Tanque &times;4; Bombardero &times;2.</p><p>🦁 <b>Rey Divisor:</b> al morir deja 2 Todo Divisores.</p><p>🐲 <b>Glot&oacute;n Supremo:</b> se mantiene lejos, esquiva burbujas, invoca Glotones cada cierto tiempo y tiene un 50% de probabilidad independiente de absorber cada burbuja, cur&aacute;ndose el da&ntilde;o que habr&iacute;a recibido.</p><p>🦏 <b>Tanque:</b> es lento y recibe un 50% menos de da&ntilde;o de cualquier fuente.</p><p>💣 <b>Bombardero:</b> invoca virus Bombarderos cada cierto tiempo.</p><p>Si un jefe te toca, perd&eacute;s la partida al instante. El escudo lo repele. Solo recibe da&ntilde;o de tus burbujas y de ciertos powers o poderes exclusivos.</p><p>Al vencer a un jefe que da recompensa, todos los virus no jefes ganan +1 de vida y eleg&iacute;s 1 mejora entre 3. El power Jefe salvaje invoca un jefe normal que no da esta recompensa; Jefe invocado s&iacute; la da.</p><p>🏃 <b>Rápido:</b> aumenta la cadencia de disparo y, en Aventura, también un 30% la velocidad de movimiento.</p><p>🫁 <b>Dash:</b> durante 8 s pod&eacute;s mantener la pantalla apretada para disparar continuamente y moverte m&aacute;s r&aacute;pido.</p><p>☠️ <b>Peste imparable:</b> aumenta 50% la cadencia; en Aventura tambi&eacute;n mejora velocidad, da&ntilde;o y vidas.</p></details><details class="guide-sub"><summary>BOSS especial: Dengue</summary><p>El combate ocurre en un mapa propio, algo m&aacute;s peque&ntilde;o y con una ambientaci&oacute;n ligeramente m&aacute;s oscura. El Dengue tiene 250 de vida y su aspecto es una esfera recubierta por bandas proteicas gruesas, curvas y entrelazadas en naranja, turquesa y violeta, inspiradas en la referencia visual. Se mueve muy lentamente. No ataca directamente: si te acerc&aacute;s demasiado, te persigue; si te toca, perd&eacute;s la partida al instante.</p><p>Las bandas forman una estructura tridimensional irregular y compacta, adaptada al tamaño del jefe dentro del juego. Permanece en reposo hasta recibir el primer impacto. Invoca larvas que evolucionan en mosquitos muy r&aacute;pidos; pod&eacute;s eliminar ambos con burbujas, aunque cuesta acertarles a los mosquitos. Si un mosquito te toca, te quita al azar un modificador positivo activo, nunca uno negativo.</p><p>Al derrotarlo, desbloque&aacute;s permanentemente el power exclusivo dorado Mosquito aliado para Aventura y Defensa, adem&aacute;s del combate contra Tuberculosis.</p><p><b>🦠 Malaria:</b> tiene 1000 de vida y parece una esfera amarilla semitransparente, desgastada, con gr&aacute;nulos rojos y violetas en el interior. Desde el 60% de vida entra en una fase de infección en expansión y genera Mini Malarias cada 6 segundos. Al llegar al 25% de vida, el gl&oacute;bulo se rompe: Malaria sigue como jefe, escapa del jab&oacute;n y expulsa 2 o 3 Mini Malarias por impacto, hasta 18 activas.</p></details><details class="guide-sub"><summary>BOSS especial: &Eacute;bola</summary><p>Tiene cuerpo segmentado. Al bajar al 50% de vida se enfurece y comienza a preparar ataques de cola con una zona de impacto visible. Pod&eacute;s esquivarlos movi&eacute;ndote; cada impacto de burbuja acorta su cuerpo y reduce el alcance de esos ataques.</p><p><b>Cola:</b> se acorta de forma gradual, no de golpe, y nunca baja de 3 segmentos. Si no la atac&aacute;s durante 10 segundos, se regenera m&aacute;s r&aacute;pido. Cada cambio de fase le da un escudo de 5 segundos: durante ese tiempo no recibe da&ntilde;o y su cola no se regenera. El intervalo entre latigazos es un 25% m&aacute;s corto que antes.</p></details><details class="guide-sub"><summary>BOSS especial: Gripe Espa&ntilde;ola</summary><p>Tiene 1300 de vida. Lanza ondas expansivas peri&oacute;dicas, cada vez m&aacute;s frecuentes cuanto m&aacute;s debilitado est&aacute;, sin depender de que le quites vida. Si te alcanzan, te ralentizan y reducen tu da&ntilde;o un 10% durante 5 segundos.</p><p><b>Tramos:</b> al bajar del 66% y del 33% de vida, cambia el ritmo de sus ondas y lo anuncia en pantalla.</p></details><details class="guide-sub"><summary>BOSS especial: Tuberculosis</summary><p>El combate usa una arena especial y aparecen dos bacilos de Tuberculosis, cada uno con 250 de vida. Ambos te persiguen lentamente y ten&eacute;s que derrotar a los dos para ganar. El bacilo principal lanza una onda de tos cada cierto tiempo, sin depender de su vida.</p><p>Durante la batalla aparecen virus m&eacute;dicos de forma natural; estos pueden curar a los jefes. Tambi&eacute;n aparecen powers malos de Tos 🌬️ con bastante frecuencia: si toc&aacute;s uno, te qued&aacute;s casi completamente a oscuras durante 5 segundos.</p><p>Al vencer a los dos jefes desbloque&aacute;s 🫁 <b>Dash</b>: un power temporal de 8 segundos que te permite mantener la pantalla apretada para disparar sin parar y aumenta tu velocidad de movimiento un 25% durante ese tiempo.</p><p><b>Fases:</b> hasta el 66% de vida tose una onda por vez. Entre el 66% y el 33% tose dos ondas y acelera. Por debajo del 33% tose tres ondas y te persigue aunque estés lejos. Con los dos bacilos vivos, solo el principal tose.</p></details><details class="guide-sub"><summary>Aventura (nuevo)</summary><p>Un mapa enorme. En celulares aparece la palanquita si eleg&iacute;s ese control; tambi&eacute;n pod&eacute;s activar Movimiento con el dedo en Ajustes para arrastrar el jab&oacute;n. En PC se mueve con WASD o las flechas (se cambian en Controles de PC). Dispar&aacute;s tocando la pantalla o con click izquierdo, y con E en PC.</p><p>Las oleadas: cada oleada tiene su jefe fijo (1: Tanque, 2: Bacteri&oacute;fago, 3: Rey, 4: Glot&oacute;n, 5: Bombardero, y se repite con m&aacute;s vida). Cada oleada trae una cantidad fija de virus. Al agotarse dejan de aparecer hasta que termine la oleada. Los que sobran al terminar no salen en la siguiente, pero los vivos siguen en el mapa. Al morir el jefe termina la oleada, suelta un poder y se desbloquean nuevos virus. Los powers aparecen de a 10 en el mapa, duran 10 s y los agarr&aacute;s toc&aacute;ndolos con el jab&oacute;n. Los virus te persiguen. Despu&eacute;s del 2&ordm; jefe te mov&eacute;s un poco m&aacute;s r&aacute;pido que un virus com&uacute;n.</p><p>Tanque gigante: tiene etapas, invoca virus veloces y viene con 3 m&eacute;dicos. Bacteri&oacute;fago: jefe de partida que al morir fortalece temporalmente a los dem&aacute;s virus. Cadencia eterna y Escudo te dan m&aacute;s velocidad, y Hielo o Tiempo detenido te frenan.</p><p>M&eacute;dicos: curan primero a los jefes, con el 5% de la vida m&aacute;xima de quien curan (m&iacute;nimo 1). En Medio, Dif&iacute;cil y Hardcore, cada jefe (menos el primero) viene con un m&eacute;dico detr&aacute;s.</p><p>Al morir un jefe que da recompensa suelta una mejora permanente de jefe en el lugar donde cay&oacute;. Hay un 15% de probabilidad de que sea un poder exclusivo de jefe. Los virus normales conservan su 5% de probabilidad de soltar powers comunes. En Aventura no aparecen Jefe invocado ni Jefe salvaje. El jefe de la oleada aparece en un momento al azar de la oleada, y los virus siguen saliendo despu&eacute;s. Algunos grupos de 5 entran desde los bordes del mapa.</p><p>Los virus salen del borde del mapa. Cada virus tiene un 5% de soltar un poder al morir. Los jefes aparecen en los c&iacute;rculos rojos grandes. Antes de salir, el c&iacute;rculo late y aparece un aviso con los segundos que faltan. El Glot&oacute;n Supremo cura la mitad del da&ntilde;o que absorbe.</p><p>Mando: se configura en Ajustes, pesta&ntilde;a Mando (Xbox, PlayStation, Nintendo o no reconocido). Pausa: Escape o el bot&oacute;n de pausa. Men&uacute; creativo: la tecla C o su bot&oacute;n. Los jefes 6 en adelante vienen de a dos. Los virus tienen un 5% de soltar un poder al morir (no de jefe). En creativo, los divisores pueden dividirse cerca tuyo.</p></details><details class="guide-sub"><summary>Dificultades de Defensa</summary><p><b>F&aacute;cil:</b> m&aacute;s powers y dorados, menos virus y m&aacute;s lentos, 2 menos de vida m&aacute;xima y menos virus especiales.</p><p><b>Medio:</b> menos virus y especiales, y 2 menos de vida m&aacute;xima.</p><p><b>Dif&iacute;cil:</b> la experiencia completa.</p><p><b>Hardcore:</b> como Dif&iacute;cil, pero con 1 sola vida. Vida extra se reemplaza por el Escudo 🪖 normal de 15 s y no aparecen Jab&oacute;n resistente ni P&eacute;rdida de vida.</p><p><b>Aventura &mdash; Medio:</b> es la dificultad predeterminada. <b>F&aacute;cil</b> reduce los virus por oleada y aumenta los powers dorados. <b>Dif&iacute;cil</b> elimina los dorados positivos, pero conserva los malos dorados. <b>Hardcore</b> usa una sola vida.</p></details></details><details class="guide-major"><summary>🧪 POWERS</summary><details class="guide-sub"><summary>3. Powers y mejoras</summary><p>Los powers temporales se activan al recogerlos. Las mejoras permanentes se acumulan durante la partida. Los powers dorados y exclusivos pueden desbloquearse mediante jefes o c&oacute;digos.</p><p><b>Formas para reconocerlos:</b> los temporales son circulares; los dorados son hexagonales; los especiales conservan su silueta explosiva 💥; los exclusivos de jefe tienen una estrella magenta. Los poderes con una silueta propia, como Contagio global, conservan ese diseño. No se reemplazan las formas que ya distinguen a un power.</p><p>♾️ <b>Vitalidad infinita:</b> mejora normal de jefe, sin niveles. Tus burbujas no gastan munición durante toda la partida (disparo manual o automático). No cambia tus vidas.</p><p>⚡ <b>Impulso perpetuo:</b> poder exclusivo de jefe. Mientras mantenés apretado, acelera progresivamente el disparo y el movimiento hasta 3 veces la velocidad actual. Tarda 2,5 segundos en alcanzar el máximo y, al soltar, vuelve progresivamente a la velocidad normal.</p><p>💎 <b>Regalo:</b> invoca un mini COVID-19 con la vida m&aacute;xima de un virus. En Aventura, al derrotarlo deja caer directamente un poder exclusivo de jefe desbloqueado; en Defensa, permite elegir entre un poder exclusivo de jefe y un power com&uacute;n.</p><p>🧫 <b>Epidemia:</b> combina Plaga y Jefe salvaje: aparecen cinco virus normales y un jefe salvaje sin recompensa.</p><p>🪨 <b>C&aacute;psula:</b> escudo dorado de un impacto; al romperse elimina virus normales cercanos y repele jefes.</p><p>🦟 <b>Mosquito aliado:</b> los powers recogidos preparan disparos que invocan larvas; evolucionan a mosquitos aliados con 3 vidas.</p><p>✴️ <b>UP:</b> duplica al azar un power activo o una mejora acumulada.</p></details><details class="guide-sub"><summary>Powers comunes</summary><p>🥊 <b>Da&ntilde;o:</b> +1 de da&ntilde;o durante 15 s.</p><p>🏃 <b>Disparo r&aacute;pido:</b> dispar&aacute;s m&aacute;s r&aacute;pido durante 10 s.</p><p>✌️ <b>Doble tiro:</b> lanz&aacute;s 2 burbujas por disparo durante 15 s.</p></details><details class="guide-sub"><summary>Powers dorados</summary><p>❤️ <b>Vida extra:</b> +1 coraz&oacute;n, hasta tu m&aacute;ximo (8 por defecto; Jab&oacute;n resistente lo aumenta). Tambi&eacute;n cura 1 vida a cada aliado. En Hardcore se reemplaza por 🪖 Escudo: un power normal que activa el escudo durante 15 s.</p><p>🔻 <b>Virus &minus;1:</b> quita 1 de vida a todos los virus; los jefes no pueden bajar de 1 por este efecto.</p><p>🌟 <b>Da&ntilde;o eterno:</b> +1 de da&ntilde;o permanente por nivel.</p><p>🚀 <b>Cadencia eterna:</b> dispar&aacute;s m&aacute;s r&aacute;pido permanentemente; tiene hasta 4 niveles.</p><p>🔱 <b>Multidisparo:</b> suma burbujas a cada disparo: 2 en el nivel 1 y 3 en el nivel 2.</p><p>👑 <b>Jefe invocado:</b> aparece un jefe normal. Si lo venc&eacute;s, da la recompensa habitual.</p></details><details class="guide-sub"><summary>Powers malos dorados</summary><p>👹 <b>Jefe salvaje:</b> aparece un jefe normal que no da recompensa al morir.</p><p>💔 <b>P&eacute;rdida de vida:</b> &minus;1 coraz&oacute;n, sin bajar de 1.</p><p>🕳️ <b>Robo:</b> elimina un power temporal activo o quita un nivel de Da&ntilde;o eterno, Cadencia eterna o Multidisparo.</p><p>🔪 <b>Da&ntilde;o debilitado:</b> &minus;1 de da&ntilde;o permanente por nivel. El da&ntilde;o nunca baja de 1.</p><p>💤 <b>Cadencia invertida:</b> aumenta un 18% el tiempo entre disparos por nivel, permanentemente.</p></details><details class="guide-sub"><summary>Powers especiales</summary><p>💣 <b>Explosiones (12 s):</b> tus burbujas explotan al impactar y da&ntilde;an a los virus cercanos, jefes incluidos.</p><p>❄️ <b>Congelar (5 s):</b> los virus se mueven al 8% de su velocidad. Se pausan las tandas normales y la aparici&oacute;n programada de jefes; los jefes Glot&oacute;n Supremo y Bombardero todav&iacute;a pueden invocar sus propios virus. Mientras dura, los potenciadores que est&aacute;n en el mapa y los que ten&eacute;s activos (Da&ntilde;o, R&aacute;pido, Doble tiro, Explosiones y Escudo) se consumen 4 veces m&aacute;s lento; Furia y Lentitud siguen a su ritmo normal. En Aventura el hielo cubre todo el mapa, no solo lo que ves en pantalla.</p><p>🛡️ <b>Escudo (8 s):</b> vos y tus aliados no reciben da&ntilde;o. Si un jefe te toca, rebota.</p><p>🦠 <b>Contagio global (8 s):</b> el da&ntilde;o que le hagas a un virus tambi&eacute;n se aplica a los dem&aacute;s. Es un power especial temporal, no un exclusivo de jefe.</p><p>🪖 <b>Escudo (15 s, Hardcore):</b> versi&oacute;n normal del escudo que aparece en lugar de Vida extra; no es dorado y no aparece en las arenas especiales de jefes.</p><p>☣️ <b>Limpieza:</b> elimina a los virus que no son jefes en pantalla y le quita 5 de vida al jefe (el Tanque recibe la mitad).</p></details><details class="guide-sub"><summary>Powers malos (rojos)</summary><p>💨 <b>Furia:</b> los virus se mueven un 60% m&aacute;s r&aacute;pido durante 8 s.</p><p>🧬 <b>Mutaci&oacute;n:</b> todos los virus en pantalla, incluidos los jefes, ganan +1 de vida actual y m&aacute;xima.</p><p>🦠 <b>Plaga:</b> aparecen 5 virus de golpe.</p><p>🐌 <b>Lentitud:</b> dispar&aacute;s 2,5 veces m&aacute;s lento durante 8 s.</p><p>🌬️ <b>Tos:</b> power malo que aparece con frecuencia durante la batalla contra Tuberculosis. Al tocarlo, la pantalla queda casi completamente oscura durante 5 s.</p></details><details class="guide-sub"><summary>Mejoras de jefe</summary><p>Se elige 1 entre 3 al vencer un jefe que da recompensa. Son permanentes y acumulables; algunas tienen un nivel m&aacute;ximo.</p><p>&harr;️ <b>Disparo trasero:</b> junto con tus disparos normales, agrega m&aacute;s burbujas y distribuye todos los disparos uniformemente en los 360&deg;. La separaci&oacute;n es 360&deg; dividido por la cantidad total de burbujas.</p><p>🔀 <b>Burbuja triple:</b> las burbujas se dividen en 3 mientras vuelan (hasta nivel 3).</p><p>🎯 <b>Teledirigidas:</b> las burbujas buscan al virus m&aacute;s cercano a la l&iacute;nea de direcci&oacute;n hacia la que apuntaste.</p><p>🔥 <b>Mantener apretado:</b> si dej&aacute;s el dedo apretado, dispar&aacute;s sin parar; cada nivel aumenta la velocidad de disparo (hasta nivel 4).</p><p>🫁 <b>Dash (8 s):</b> al desbloquearlo tras vencer a Tuberculosis, pod&eacute;s mantener la pantalla apretada para disparar sin parar y te mov&eacute;s un 25% m&aacute;s r&aacute;pido durante 8 segundos.</p><p>🏹 <b>Perforantes:</b> cada nivel permite que una burbuja atraviese 1 virus adicional.</p><p>🫧 <b>Burbujas grandes:</b> aumenta su tama&ntilde;o y suma +1 de da&ntilde;o por nivel (hasta nivel 5).</p><p>⭕️ <b>Onda expansiva:</b> cada nivel aumenta un 35% el radio de las explosiones.</p><p>🧽 <b>Jab&oacute;n resistente:</b> suma +2 corazones y aumenta en 2 el m&aacute;ximo de vidas. No aparece en Hardcore.</p><p>🧼 <b>Jab&oacute;n aliado:</b> un jab&oacute;n que dispara solo y prioriza a los jefes. Tiene 3 vidas; pod&eacute;s tener hasta 3 aliados en partidas normales. En Creativo no hay un l&iacute;mite fijo, pero cantidades enormes pueden trabar o cerrar el juego.</p></details><details class="guide-sub"><summary>Powers exclusivos</summary><p>Al vencer un jefe que da recompensa, cada una de las 3 cartas tiene un 2% de probabilidad de ser uno de estos poderes. En Aventura, cada jefe tiene un 5% de probabilidad de soltar directamente un exclusivo en vez de una mejora de jefe. Son permanentes y se acumulan por niveles.</p><p>🧨 <b>Bombardeo eterno:</b> todas tus burbujas explotan al impactar. Cada nivel aumenta el radio y el da&ntilde;o.</p><p>⛈️ <b>Tormenta el&eacute;ctrica:</b> cada impacto lanza un rayo que rebota entre virus cercanos: 5 rebotes en el nivel 1 y +3 por nivel. Con Perforantes, cada virus atravesado tambi&eacute;n puede activar rayos.</p><p>🕰️ <b>Tiempo absoluto:</b> cada cierto tiempo congela a todos los virus mientras vos segu&iacute;s disparando. Cada nivel aumenta la duraci&oacute;n y reduce la espera.</p><p>🪐 <b>&Oacute;rbita destructiva:</b> 5 bombas orbitan tu jab&oacute;n y explotan al tocar un virus; cada bomba se regenera a los 4 s. Hacen 2&times; el da&ntilde;o de tus burbujas y explotan en el mismo radio que las burbujas con Explosiones. Onda expansiva agranda el &aacute;rea.</p><p>🌀 <b>Aura aniquiladora:</b> cada 15 s sale un anillo desde el centro que da&ntilde;a una vez a cada virus que toca, jefes incluidos. En el nivel 1 hace 5&times; tu da&ntilde;o; cada nivel suma 1 al multiplicador y reduce el intervalo un 33%.</p><p>🦟 <b>Mosquito aliado (exclusivo dorado):</b> se desbloquea al derrotar al Dengue. Al recogerlo, tu pr&oacute;ximo disparo invoca una larva que evoluciona en un mosquito aliado con 3 vidas. Ataca hasta 10 virus normales y los elimina al instante; no ataca jefes. Los virus pueden da&ntilde;arlo si lo alcanzan antes de que &eacute;l los ataque. Los virus divisores conservan su divisi&oacute;n.</p><p>🦟 <b>Enjambre de mosquitos:</b> power exclusivo del combate contra el Dengue. Hace que el jefe invoque un grupo de mosquitos.</p></details></details><details class="guide-major"><summary>🎨 PERSONALIZACI&Oacute;N</summary><details class="guide-sub"><summary>4. Personalizaci&oacute;n</summary><p>En Personalizar pod&eacute;s cambiar forma, color, texto, forma de burbuja, acabado y estela. La estela cl&aacute;sica de burbujas est&aacute; disponible desde el comienzo y sigue tanto al jab&oacute;n como a sus disparos.</p></details></details><details class="guide-major"><summary>⚙️ AJUSTES Y CONTROLES</summary><details class="guide-sub"><summary>5. Ajustes y controles</summary><p>Configuraci&oacute;n permite modificar audio, gr&aacute;ficos, shaders, resoluci&oacute;n, controles t&aacute;ctiles y mando. Los shaders afectan a toda la escena, incluidos poderes, escudos, explosiones y efectos visuales.</p></details><details class="guide-sub"><summary>Configuraci&oacute;n (⚙️ arriba a la derecha)</summary><p><b>Personalizar:</b> forma y color del jab&oacute;n, color libre, forma de las burbujas, fondo o imagen propia, texto del jab&oacute;n (hasta 6 caracteres) y resoluci&oacute;n.</p><p><b>Movimiento:</b> la palanquita aparece &uacute;nicamente en celulares y solo cuando est&aacute; seleccionado Movimiento con palanca. Si activ&aacute;s Movimiento con el dedo, la palanquita desaparece y arrastr&aacute;s el jab&oacute;n directamente. En PC no se muestra la palanquita; se usa teclado o mando, o pod&eacute;s elegir Movimiento con el dedo.</p><p><b>Controles:</b> las flechas disparan hacia arriba, abajo, izquierda y derecha; Espacio dispara hacia el puntero. En Aventura, WASD y las flechas mueven el jab&oacute;n; E dispara. Pod&eacute;s cambiar las teclas (no se pueden repetir) y restablecerlas. Esc cancela el cambio de tecla.</p><p><b>Part&iacute;culas visuales:</b> activ&aacute; o desactiv&aacute; los destellos de impactos, explosiones y estelas desde Ajustes. Vienen activadas por defecto. Las part&iacute;culas que forman parte de las mec&aacute;nicas de los jefes no se ocultan.</p><p><b>Modo Rendimiento:</b> solo reduce el coste gr&aacute;fico (incluidas las part&iacute;culas visuales, que se suspenden autom&aacute;ticamente). No cambia la cantidad de enemigos, sus divisiones, vida, da&ntilde;o, velocidad, habilidades, aparici&oacute;n, poderes, colisiones, tiempos ni dificultad. No otorga ventajas ni desventajas; la simulaci&oacute;n es la misma.</p><p><b>Velocidad del jab&oacute;n:</b> en Creativo, pesta&ntilde;a Ajustes, pod&eacute;s cambiar la velocidad de movimiento del jab&oacute;n en Aventura creativa.</p><p><b>Audio:</b> en Ajustes pod&eacute;s activar o desactivar los efectos, ajustar su volumen, activar o quitar la m&uacute;sica original de fondo y regular su volumen por separado.</p><p><b>Distinci&oacute;n visual:</b> agrega contornos m&aacute;s marcados a virus y burbujas.</p><p><b>F3 (en PC):</b> muestra FPS, virus activos, burbujas/proyectiles, aliados, part&iacute;culas, resoluci&oacute;n del &aacute;rea de juego y estado del Modo Rendimiento.</p></details><details class="guide-sub"><summary>Qu&eacute; hereda tu aliado</summary><p>El aliado dispara con tus modificadores de da&ntilde;o, multidisparo, disparo trasero, burbuja triple, perforantes, teledirigidas, burbujas grandes y explosiones. Tambi&eacute;n le afectan Cadencia eterna, Cadencia invertida, Da&ntilde;o debilitado, Disparo r&aacute;pido, Lentitud, Escudo y Vida extra.</p></details></details><details class="guide-major"><summary>🧩 CREATIVO</summary><details class="guide-sub"><summary>Modo creativo</summary><p>Desde el men&uacute; principal eleg&iacute;s Aventura creativa o Defensa creativa. Ten&eacute;s vidas infinitas y un panel 🛠️ para activar la aparici&oacute;n autom&aacute;tica de virus, jefes y powers; invocar virus, virus especiales o jefes; sumar powers, mejoras y poderes exclusivos; y ajustar tama&ntilde;os, velocidades, da&ntilde;o, cadencia y multiplicador de clics (&times;1, &times;5, &times;10, &times;50, &times;100 o &times;500). En los ajustes de Creativo tambi&eacute;n pod&eacute;s modificar la velocidad del jab&oacute;n. Los sorteos aleatorios cambian las estad&iacute;sticas y otorgan entre 3 y 8 modificadores aleatorios en cantidades aleatorias.</p><p>En Creativo no hay un l&iacute;mite fijo de aliados, virus ni cantidades de modificadores. Al superar valores recomendados, el juego te advierte antes de continuar; cantidades enormes pueden provocar lag o cerrar la pesta&ntilde;a. El juego se pausa mientras el panel est&aacute; abierto; desde el panel pod&eacute;s administrar virus, powers y ajustes.</p></details></details><div id="guideCodes"></div></div><button class="bk" onclick="document.getElementById('guide').style.display='none'">Volver</button></div></div>
+<div id="ver">v.8.62</div>
+<div id="guide"><div class="gbox"><h2>Gu&iacute;a del juego</h2><div class="gbody"><h3>&Iacute;ndice</h3><p>📌 Secciones principales desplegables: </p><details class="guide-major"><summary>🎮 MODOS Y COMBATE</summary><details class="guide-sub"><summary>1. Modos de juego</summary><p><b>Defensa:</b> sobreviv&iacute; a oleadas infinitas y jefes programados. <b>Aventura:</b> avanz&aacute; por fases con jefes y recompensas. <b>Creativo:</b> prob&aacute; virus, jefes, powers y modificadores sin l&iacute;mites habituales. Las variantes creativas permiten elegir Aventura o Defensa.</p></details><details class="guide-sub"><summary>2. Virus y jefes de partida</summary><p>Los virus tienen comportamientos y estad&iacute;sticas diferentes. Los virus comunes pueden desarrollar tres personalidades: <b>Cobarde</b> (busca valientes para usarlos como cobertura y flanquea para atacar por detr&aacute;s), <b>Calculador</b> (te rodea y busca un &aacute;ngulo) y <b>Valiente</b> (te persigue con m&aacute;s decisi&oacute;n). Cada virus conserva su personalidad durante la partida. Los divisores se multiplican al ser derrotados y los m&eacute;dicos curan a otros virus. En los combates especiales de &Eacute;bola y Peste Negra aumenta la aparici&oacute;n de virus especiales, con mayor peso de los Divisores. La Peste Negra tiene 2400 de vida: empieza con 10 virus y cada 30 segundos duplica un porcentaje de los virus vivos igual a 100 menos su porcentaje de vida restante; por ejemplo, con el jefe al 50% de vida, copia el 50% de los virus. Las copias conservan la vida actual y m&aacute;xima del original. En ese combate aparecen m&aacute;s Divisores, Doble tiro y Multidisparo. Los jefes de partida aparecen durante las partidas. La secci&oacute;n <b>BOSSES</b> re&uacute;ne combates especiales independientes.</p></details><details class="guide-sub"><summary>BOSSES</summary><p>Los <b>jefes</b> aparecen durante las partidas. Los <b>BOSSES</b> son combates especiales elegibles desde el menú. El primer daño que reciba un BOSS, venga del jabón, de un virus, de un power, de una explosión o de cualquier otra fuente, despierta el combate y activa la persecución de los jefes que no tengan una mecánica de evasión. Las invocaciones tienen funciones concretas: atacar, bloquear disparos, proteger al jefe o modificar el campo de batalla. La presión aumenta con las etapas; los primeros combates conservan menos vida y menos invocaciones que los posteriores.</p><p><b>🦟 Dengue:</b> jefe inicial y más accesible. Persigue al jabón y genera larvas que, si no las eliminás a tiempo, se transforman en mosquitos veloces que buscan alcanzarte y quitarte un modificador positivo.</p><p><b>🫁 Tuberculosis:</b> dos bacilos comparten la barra de vida. Persiguen al jugador y emiten ondas de tos; en las fases posteriores las ondas son más numerosas y frecuentes.</p><p><b>🦠 Malaria:</b> está protegida dentro de un glóbulo rojo. Invoca mini-parásitos durante el combate y también puede generarlos al recibir impactos. En la fase final el glóbulo se rompe, Malaria se aleja y aumenta la cantidad de mini-parásitos.</p><p><b>🦠 Gripe Española:</b> persigue al jugador y libera ondas circulares periódicas. Las ondas se aceleran y amplían en las fases avanzadas; atravesarlas aplica un debilitamiento temporal.</p><p><b>🧫 Viruela:</b> intenta escapar del jabón. Cada cambio de etapa le crea una cápsula defensiva con vida propia: dañarla no reduce la vida del BOSS ni reinicia su reloj de regeneración. Sus pústulas orbitan para proteger la cápsula e interceptar disparos. Si pasan 10 segundos sin daño directo al virión, recupera vida gradualmente.</p><p><b>🧬 Ébola:</b> persigue al jugador y ataca con el cuerpo y la cola. Sus ventanas de recuperación permiten infligir daño adicional; mantener presión evita que recupere demasiado.</p><p><b>☠️ Peste Negra:</b> mantiene colonias alrededor de sí y duplica parte de los virus vivos cada 30 segundos. Cuanta menos vida conserva, mayor es el porcentaje que duplica.</p><p><b>☣️ Rabia:</b> persigue con embestidas anunciadas por pausas breves. En etapas avanzadas aumenta la frecuencia de las cargas y aparecen señuelos.</p><p><b>🧬 SIDA:</b> persigue protegido por partículas que orbitan a su alrededor. Destruirlas reduce la protección; si todas desaparecen, puede reconstruir la cubierta tras un intervalo.</p><p><b>🧫 COVID-19:</b> excepción de evasión: busca alejarse del jabón y convoca defensores cada vez más resistentes y variados. Las últimas fases aumentan el número simultáneo y pueden incluir Glotones Supremos, Tanques, Reyes Divisores y Bombarderos.</p><p><b>🧬 Cáncer:</b> persigue al jugador y genera células hijas. Mientras haya células vivas, el BOSS regenera vida; eliminarlas corta esa recuperación. Las fases posteriores aumentan el ritmo y la resistencia de las células.</p><p><b>🧠 ECJ:</b> persigue y lanza fragmentos priónicos veloces. Al llegar al 70% de vida se divide en tres fragmentos independientes y la vida restante se reparte entre ellos.</p><p><b>🟢 Gripe Verde:</b> persigue de forma agresiva, contagia virus normales cercanos y genera infectados rápidos, cargadores y brutos. La cantidad simultánea está limitada, pero crece con cada fase.</p><p>C&aacute;ncer cierra la cadena principal. Al vencerlo desbloque&aacute;s los dos BOSSES FINALES, ECJ y Gripe Verde.</p></details><details class="guide-sub"><summary>BOSS especial: COVID-19</summary><p>1500 de vida y dificultad Dif&iacute;cil. Al principio y durante varias fases intenta alejarse del jab&oacute;n cada vez m&aacute;s. Invoca defensores desde el primer momento y en las cinco fases: cada vez con m&aacute;s frecuencia y variedad, con topes de invocados activos por fase. En las fases finales puede traer Glotones Supremos, Tanques, Reyes Divisores y Bombarderos. Al vencerlo desbloque&aacute;s 💎 Regalo y el combate contra C&aacute;ncer.</p></details><details class="guide-sub"><summary>BOSS especial: SIDA</summary><p>Combate similar a Rabia, con un jefe de 1700 de vida (con el da&ntilde;o reducido a la mitad y la cubierta protectora, aguanta bastante m&aacute;s de lo que parece). Los virus no reciben potenciadores. Empez&aacute;s con 3 vidas y las estad&iacute;sticas positivas del jugador se reducen a la mitad. Los efectos temporales conservan su duraci&oacute;n, pero tienen la mitad de efecto. Multidisparo y Doble tiro no se reducen; Multidisparo tiene un m&aacute;ximo de nivel 2. El da&ntilde;o puede ser de 0,5.</p></details><details class="guide-sub"><summary>BOSSES FINALES &middot; v.8.62</summary><p><b>🧠 Enfermedad de Creutzfeldt-Jakob (ECJ):</b> 4500 HP. Un jefe pri&oacute;nico que lanza fragmentos da&ntilde;inos. Al llegar al 70% de vida se desorganiza y se divide en tres fragmentos independientes; la vida restante se reparte seg&uacute;n el tama&ntilde;o de cada parte y la suma se conserva.</p><p><b>🟢 Gripe Verde &middot; Left 4 Dead:</b> 4200 HP. Una infecci&oacute;n agresiva inspirada en los infectados zombi: persigue al jab&oacute;n, contagia virus normales cercanos y genera infectados r&aacute;pidos, resistentes y especiales. Las oleadas tienen un l&iacute;mite simult&aacute;neo para que el combate siga siendo posible.</p><p>Ambos se desbloquean al derrotar a los 11 BOSSES anteriores, incluido C&aacute;ncer.</p></details><details class="guide-sub"><summary>C&oacute;mo se juega</summary><p>Sos el jab&oacute;n del centro. Toc&aacute; o arrastr&aacute; el dedo para lanzar burbujas hacia ese lugar. Cada burbuja hace 1 de da&ntilde;o base.</p><p><b>Munici&oacute;n:</b> la barra de burbujas empieza con 14 (F&aacute;cil), 12 (Medio), 10 (Dif&iacute;cil) u 8 (Hardcore) disparos, en Defensa y en Aventura. Cada acci&oacute;n de disparo cobra munici&oacute;n una sola vez, aunque genere varias burbujas: Doble tiro, Multidisparo, Doble carga y Disparo trasero no multiplican el coste por cantidad de proyectiles. Si dispar&aacute;s repetidamente a m&aacute;xima velocidad, el coste por acci&oacute;n puede subir hasta 3 unidades; ese aumento depende de la cadencia, no de cu&aacute;ntas burbujas produce cada acci&oacute;n. Se recarga sola, despacio. Mantener apretado, Dash y R&aacute;pido gastan 20% menos; Cadencia eterna gasta 10% menos por nivel. Burbujas grandes y Cadencia eterna suman capacidad: +1 segmento por nivel (m&aacute;x. 24). Creativo tiene munici&oacute;n ilimitada.</p><p><b>Jugar</b> abre Aventura, que es el modo principal. <b>Defensa</b> abre el modo cl&aacute;sico de supervivencia. En <b>Creativo</b> pod&eacute;s elegir Aventura creativa o Defensa creativa.</p><p>Empez&aacute;s con 5 corazones (1 en Hardcore). Si un virus normal te toca, perd&eacute;s 1 coraz&oacute;n y ese virus desaparece. La explosi&oacute;n elimina virus normales cercanos, pero no da&ntilde;a a los jefes. Despu&eacute;s de recibir da&ntilde;o ten&eacute;s 1,3 s de invulnerabilidad.</p><p>Los powers aparecen aproximadamente cada 5&ndash;8 s en Dif&iacute;cil y permanecen 3 s en pantalla: toc&aacute; uno antes de que desaparezca. La probabilidad de encontrar powers dorados se redujo un 25%; los exclusivos dorados son todav&iacute;a m&aacute;s raros y aparecen con una frecuencia reducida adicional del 78%. Los exclusivos dorados tienen un &aacute;rea de recogida m&aacute;s peque&ntilde;a: hay que tocar m&aacute;s cerca del centro o pasar m&aacute;s precisamente sobre ellos.</p><p><b>🚫 ANTI-VIRUS:</b> cada nivel agrega da&ntilde;o seg&uacute;n la cantidad de virus normales vivos que est&eacute;n a menos de 460 unidades del jab&oacute;n. Los jefes y BOSSES nunca suman al contador; los virus que est&eacute;n lejos tampoco cuentan.</p><p><b>✨ Dorados exclusivos:</b> Mosquito aliado, C&aacute;psula, ANTI-VIRUS, UP y Regalo. Son powers especiales y su recogida requiere mayor precisi&oacute;n que la de un power común.</p></details><details class="guide-sub"><summary>Virus normales y dificultad creciente</summary><p>Los virus normales aparecen con una cantidad aleatoria de vida entre un tercio de la vida m&aacute;xima (redondeado hacia abajo) y la vida m&aacute;xima. Esta escala aumenta con el tiempo y m&aacute;s r&aacute;pidamente despu&eacute;s del tercer jefe. Cuanta m&aacute;s vida tienen al aparecer, m&aacute;s lentos se mueven. En Defensa, despu&eacute;s del quinto jefe, el escalado se vuelve mucho m&aacute;s agresivo: aumenta la vida y velocidad, aparecen m&aacute;s virus especiales y pueden surgir mutaciones inspiradas en la Gripe Verde (corredores, cargadores y brutos) y fragmentos pri&oacute;nicos veloces inspirados en la ECJ.</p><p>Al vencer un jefe que da recompensa, los virus que ya est&aacute;n en pantalla aumentan su vida actual y m&aacute;xima. Desde el cuarto jefe recompensado, ese aumento pasa a ser mucho mayor. La velocidad de los virus normales aumenta un 8% por jefe. Tambi&eacute;n aparece +1 virus por tanda por cada jefe posterior al primero.</p><p>Las tandas aparecen cada vez m&aacute;s seguido con el tiempo. Despu&eacute;s de los primeros 60 s, algunas tandas pueden traer un virus adicional. Desde el tercer jefe programado, los virus comunes y especiales aparecen un poco m&aacute;s r&aacute;pido; los jefes invocados por powers no cuentan para este avance.</p><p>🏎️ <b>Veloz:</b> aparece desde el inicio, tiene 1 de vida y se mueve un 50% m&aacute;s r&aacute;pido que un virus normal.</p></details><details class="guide-sub"><summary>Virus especiales</summary><p>Empiezan a poder aparecer despu&eacute;s de vencer al primer jefe recompensado. Su frecuencia aumenta con el tiempo y con los jefes vencidos. El Todo Divisor reci&eacute;n puede aparecer desde el segundo jefe recompensado.</p><p>🧫 <b>Divisor:</b> al morir se divide en 2 virus normales.</p><p>🪺 <b>Padre Divisor:</b> al morir da 2 Divisores, que luego se dividen en 4 normales.</p><p>🪆 <b>Todo Divisor:</b> al morir da 3 Padres Divisores; toda la cadena genera 21 virus en total.</p><p>🩺 <b>M&eacute;dico:</b> huye de vos y cura 1 de vida cada 1,2 s al virus o jefe herido m&aacute;s necesitado dentro de su alcance. No se cura a s&iacute; mismo y no te ataca.</p><p>🐷 <b>Glot&oacute;n:</b> cada burbuja tiene un 33% de probabilidad independiente de ser absorbida. Si la absorbe, no recibe da&ntilde;o y se cura esa misma cantidad.</p><p>💣 <b>Bombardero:</b> puede aparecer como virus especial y tambi&eacute;n lo invoca el jefe Bombardero. Al morir explota: elimina virus normales cercanos y te da&ntilde;a si est&aacute;s cerca. El escudo te protege; la explosi&oacute;n no elimina jefes.</p></details><details class="guide-sub"><summary>Jefes de partida</summary><p>En Aventura, la secuencia de jefes es Tanque, Bacteri&oacute;fago, Rey Divisor, Glot&oacute;n Supremo y Bombardero; luego se repite con m&aacute;s vida. Al derrotar al Bacteri&oacute;fago, durante 15 s los virus actuales y los que aparezcan ganan +50% de vida, +25% de velocidad y &minus;10% de tama&ntilde;o. Durante ese intervalo tambi&eacute;n aumenta un 10% la aparici&oacute;n de virus especiales.</p><p>En Defensa, en F&aacute;cil aparece un jefe cada 60 s, en Medio cada 45 s y en Dif&iacute;cil y Hardcore cada 30 s. El primero siempre es normal. Desde el segundo, se sortea: Normal 45%, Rey Divisor 15%, Glot&oacute;n Supremo 15%, Tanque 15% y Bombardero 10%. Desde el quinto jefe programado aparecen dos juntos; derrotar a ambos cuenta como un solo jefe. Los jefes invocados por powers no cuentan para llegar al quinto.</p><p>La vida del jefe depende de la vida m&aacute;xima de los virus normales: Normal, Rey Divisor y Glot&oacute;n Supremo tienen &times;2,5; Tanque &times;4; Bombardero &times;2.</p><p>🦁 <b>Rey Divisor:</b> al morir deja 2 Todo Divisores.</p><p>🐲 <b>Glot&oacute;n Supremo:</b> se mantiene lejos, esquiva burbujas, invoca Glotones cada cierto tiempo y tiene un 50% de probabilidad independiente de absorber cada burbuja, cur&aacute;ndose el da&ntilde;o que habr&iacute;a recibido.</p><p>🦏 <b>Tanque:</b> es lento y recibe un 50% menos de da&ntilde;o de cualquier fuente.</p><p>💣 <b>Bombardero:</b> invoca virus Bombarderos cada cierto tiempo.</p><p>Si un jefe te toca, perd&eacute;s la partida al instante. El escudo lo repele. Solo recibe da&ntilde;o de tus burbujas y de ciertos powers o poderes exclusivos.</p><p>Al vencer a un jefe que da recompensa, todos los virus no jefes ganan +1 de vida y eleg&iacute;s 1 mejora entre 3. El power Jefe salvaje invoca un jefe normal que no da esta recompensa; Jefe invocado s&iacute; la da.</p><p>🏃 <b>Rápido:</b> aumenta la cadencia de disparo y, en Aventura, también un 30% la velocidad de movimiento.</p><p>🫁 <b>Dash:</b> durante 8 s pod&eacute;s mantener la pantalla apretada para disparar continuamente y moverte m&aacute;s r&aacute;pido.</p><p>☠️ <b>Peste imparable:</b> aumenta 50% la cadencia; en Aventura tambi&eacute;n mejora velocidad, da&ntilde;o y vidas.</p></details><details class="guide-sub"><summary>BOSS especial: Dengue</summary><p>El combate ocurre en un mapa propio, algo m&aacute;s peque&ntilde;o y con una ambientaci&oacute;n ligeramente m&aacute;s oscura. El Dengue tiene 250 de vida y su aspecto es una esfera recubierta por bandas proteicas gruesas, curvas y entrelazadas en naranja, turquesa y violeta, inspiradas en la referencia visual. Se mueve muy lentamente. No ataca directamente: si te acerc&aacute;s demasiado, te persigue; si te toca, perd&eacute;s la partida al instante.</p><p>Las bandas forman una estructura tridimensional irregular y compacta, adaptada al tamaño del jefe dentro del juego. Permanece en reposo hasta recibir el primer impacto. Invoca larvas que evolucionan en mosquitos muy r&aacute;pidos; pod&eacute;s eliminar ambos con burbujas, aunque cuesta acertarles a los mosquitos. Si un mosquito te toca, te quita al azar un modificador positivo activo, nunca uno negativo.</p><p>Al derrotarlo, desbloque&aacute;s permanentemente el power exclusivo dorado Mosquito aliado para Aventura y Defensa, adem&aacute;s del combate contra Tuberculosis.</p><p><b>🦠 Malaria:</b> tiene 1000 de vida y parece una esfera amarilla semitransparente, desgastada, con gr&aacute;nulos rojos y violetas en el interior. Desde el 60% de vida entra en una fase de infección en expansión y genera Mini Malarias cada 6 segundos. Al llegar al 25% de vida, el gl&oacute;bulo se rompe: Malaria sigue como jefe, escapa del jab&oacute;n y expulsa 2 o 3 Mini Malarias por impacto, hasta 18 activas.</p></details><details class="guide-sub"><summary>BOSS especial: &Eacute;bola</summary><p>Tiene cuerpo segmentado. Al bajar al 50% de vida se enfurece y comienza a preparar ataques de cola con una zona de impacto visible. Pod&eacute;s esquivarlos movi&eacute;ndote; cada impacto de burbuja acorta su cuerpo y reduce el alcance de esos ataques.</p><p><b>Cola:</b> se acorta de forma gradual, no de golpe, y nunca baja de 3 segmentos. Si no la atac&aacute;s durante 10 segundos, se regenera m&aacute;s r&aacute;pido. Cada cambio de fase le da un escudo de 5 segundos: durante ese tiempo no recibe da&ntilde;o y su cola no se regenera. El intervalo entre latigazos es un 25% m&aacute;s corto que antes.</p></details><details class="guide-sub"><summary>BOSS especial: Gripe Espa&ntilde;ola</summary><p>Tiene 1300 de vida. Lanza ondas expansivas peri&oacute;dicas, cada vez m&aacute;s frecuentes cuanto m&aacute;s debilitado est&aacute;, sin depender de que le quites vida. Si te alcanzan, te ralentizan y reducen tu da&ntilde;o un 10% durante 5 segundos.</p><p><b>Tramos:</b> al bajar del 66% y del 33% de vida, cambia el ritmo de sus ondas y lo anuncia en pantalla.</p></details><details class="guide-sub"><summary>BOSS especial: Tuberculosis</summary><p>El combate usa una arena especial y aparecen dos bacilos de Tuberculosis, cada uno con 250 de vida. Ambos te persiguen lentamente y ten&eacute;s que derrotar a los dos para ganar. El bacilo principal lanza una onda de tos cada cierto tiempo, sin depender de su vida.</p><p>Durante la batalla aparecen virus m&eacute;dicos de forma natural; estos pueden curar a los jefes. Tambi&eacute;n aparecen powers malos de Tos 🌬️ con bastante frecuencia: si toc&aacute;s uno, te qued&aacute;s casi completamente a oscuras durante 5 segundos.</p><p>Al vencer a los dos jefes desbloque&aacute;s 🫁 <b>Dash</b>: un power temporal de 8 segundos que te permite mantener la pantalla apretada para disparar sin parar y aumenta tu velocidad de movimiento un 25% durante ese tiempo.</p><p><b>Fases:</b> hasta el 66% de vida tose una onda por vez. Entre el 66% y el 33% tose dos ondas y acelera. Por debajo del 33% tose tres ondas y te persigue aunque estés lejos. Con los dos bacilos vivos, solo el principal tose.</p></details><details class="guide-sub"><summary>Aventura (nuevo)</summary><p>Un mapa enorme. En celulares aparece la palanquita si eleg&iacute;s ese control; tambi&eacute;n pod&eacute;s activar Movimiento con el dedo en Ajustes para arrastrar el jab&oacute;n. En PC se mueve con WASD o las flechas (se cambian en Controles de PC). Dispar&aacute;s tocando la pantalla o con click izquierdo, y con E en PC.</p><p>Las oleadas: cada oleada tiene su jefe fijo (1: Tanque, 2: Bacteri&oacute;fago, 3: Rey, 4: Glot&oacute;n, 5: Bombardero, y se repite con m&aacute;s vida). Cada oleada trae una cantidad fija de virus. Al agotarse dejan de aparecer hasta que termine la oleada. Los que sobran al terminar no salen en la siguiente, pero los vivos siguen en el mapa. Al morir el jefe termina la oleada, suelta un poder y se desbloquean nuevos virus. Los powers aparecen de a 10 en el mapa, duran 10 s y los agarr&aacute;s toc&aacute;ndolos con el jab&oacute;n. Los virus te persiguen. Despu&eacute;s del 2&ordm; jefe te mov&eacute;s un poco m&aacute;s r&aacute;pido que un virus com&uacute;n.</p><p>Tanque gigante: tiene etapas, invoca virus veloces y viene con 3 m&eacute;dicos. Bacteri&oacute;fago: jefe de partida que al morir fortalece temporalmente a los dem&aacute;s virus. Cadencia eterna y Escudo te dan m&aacute;s velocidad, y Hielo o Tiempo detenido te frenan.</p><p>M&eacute;dicos: curan primero a los jefes, con el 5% de la vida m&aacute;xima de quien curan (m&iacute;nimo 1). En Medio, Dif&iacute;cil y Hardcore, cada jefe (menos el primero) viene con un m&eacute;dico detr&aacute;s.</p><p>Al morir un jefe que da recompensa suelta una mejora permanente de jefe en el lugar donde cay&oacute;. Hay un 15% de probabilidad de que sea un poder exclusivo de jefe. Los virus normales conservan su 5% de probabilidad de soltar powers comunes. En Aventura no aparecen Jefe invocado ni Jefe salvaje. El jefe de la oleada aparece en un momento al azar de la oleada, y los virus siguen saliendo despu&eacute;s. Algunos grupos de 5 entran desde los bordes del mapa.</p><p>Los virus salen del borde del mapa. Cada virus tiene un 5% de soltar un poder al morir. Los jefes aparecen en los c&iacute;rculos rojos grandes. Antes de salir, el c&iacute;rculo late y aparece un aviso con los segundos que faltan. El Glot&oacute;n Supremo cura la mitad del da&ntilde;o que absorbe.</p><p>Mando: se configura en Ajustes, pesta&ntilde;a Mando (Xbox, PlayStation, Nintendo o no reconocido). Pausa: Escape o el bot&oacute;n de pausa. Men&uacute; creativo: la tecla C o su bot&oacute;n. Los jefes 6 en adelante vienen de a dos. Los virus tienen un 5% de soltar un poder al morir (no de jefe). En creativo, los divisores pueden dividirse cerca tuyo.</p></details><details class="guide-sub"><summary>Dificultades de Defensa</summary><p><b>F&aacute;cil:</b> m&aacute;s powers y dorados, menos virus y m&aacute;s lentos, 2 menos de vida m&aacute;xima y menos virus especiales.</p><p><b>Medio:</b> menos virus y especiales, y 2 menos de vida m&aacute;xima.</p><p><b>Dif&iacute;cil:</b> la experiencia completa.</p><p><b>Hardcore:</b> como Dif&iacute;cil, pero con 1 sola vida. Vida extra se reemplaza por el Escudo 🪖 normal de 15 s y no aparecen Jab&oacute;n resistente ni P&eacute;rdida de vida.</p><p><b>Aventura &mdash; Medio:</b> es la dificultad predeterminada. <b>F&aacute;cil</b> reduce los virus por oleada y aumenta los powers dorados. <b>Dif&iacute;cil</b> elimina los dorados positivos, pero conserva los malos dorados. <b>Hardcore</b> usa una sola vida.</p></details></details><details class="guide-major"><summary>🧪 POWERS</summary><details class="guide-sub"><summary>3. Powers y mejoras</summary><p>Los powers temporales se activan al recogerlos. Las mejoras permanentes se acumulan durante la partida. Los powers dorados y exclusivos pueden desbloquearse mediante jefes o c&oacute;digos.</p><p><b>Formas para reconocerlos:</b> los temporales son circulares; los dorados son hexagonales; los especiales conservan su silueta explosiva 💥; los exclusivos de jefe tienen una estrella magenta. Los poderes con una silueta propia, como Contagio global, conservan ese diseño. No se reemplazan las formas que ya distinguen a un power.</p><p>♾️ <b>Vitalidad infinita:</b> mejora normal de jefe, sin niveles. Tus burbujas no gastan munición durante toda la partida (disparo manual o automático). No cambia tus vidas.</p><p>⚡ <b>Impulso perpetuo:</b> poder exclusivo de jefe. Mientras mantenés apretado, acelera progresivamente el disparo y el movimiento hasta 3 veces la velocidad actual. Tarda 2,5 segundos en alcanzar el máximo y, al soltar, vuelve progresivamente a la velocidad normal.</p><p>💎 <b>Regalo:</b> invoca un mini COVID-19 con la vida m&aacute;xima de un virus. En Aventura, al derrotarlo deja caer directamente un poder exclusivo de jefe desbloqueado; en Defensa, permite elegir entre un poder exclusivo de jefe y un power com&uacute;n.</p><p>🧫 <b>Epidemia:</b> combina Plaga y Jefe salvaje: aparecen cinco virus normales y un jefe salvaje sin recompensa.</p><p>🪨 <b>C&aacute;psula:</b> escudo dorado de un impacto; al romperse elimina virus normales cercanos y repele jefes.</p><p>🦟 <b>Mosquito aliado:</b> los powers recogidos preparan disparos que invocan larvas; evolucionan a mosquitos aliados con 3 vidas.</p><p>✴️ <b>UP:</b> duplica al azar un power activo o una mejora acumulada.</p></details><details class="guide-sub"><summary>Powers comunes</summary><p>🥊 <b>Da&ntilde;o:</b> +1 de da&ntilde;o durante 15 s.</p><p>🏃 <b>Disparo r&aacute;pido:</b> dispar&aacute;s m&aacute;s r&aacute;pido durante 10 s.</p><p>✌️ <b>Doble tiro:</b> lanz&aacute;s 2 burbujas por disparo durante 15 s.</p></details><details class="guide-sub"><summary>Powers dorados</summary><p>❤️ <b>Vida extra:</b> +1 coraz&oacute;n, hasta tu m&aacute;ximo (8 por defecto; Jab&oacute;n resistente lo aumenta). Tambi&eacute;n cura 1 vida a cada aliado. En Hardcore se reemplaza por 🪖 Escudo: un power normal que activa el escudo durante 15 s.</p><p>🔻 <b>Virus &minus;1:</b> quita 1 de vida a todos los virus; los jefes no pueden bajar de 1 por este efecto.</p><p>🌟 <b>Da&ntilde;o eterno:</b> +1 de da&ntilde;o permanente por nivel.</p><p>🚀 <b>Cadencia eterna:</b> dispar&aacute;s m&aacute;s r&aacute;pido permanentemente; tiene hasta 4 niveles.</p><p>🔱 <b>Multidisparo:</b> suma burbujas a cada disparo: 2 en el nivel 1 y 3 en el nivel 2.</p><p>👑 <b>Jefe invocado:</b> aparece un jefe normal. Si lo venc&eacute;s, da la recompensa habitual.</p></details><details class="guide-sub"><summary>Powers malos dorados</summary><p>👹 <b>Jefe salvaje:</b> aparece un jefe normal que no da recompensa al morir.</p><p>💔 <b>P&eacute;rdida de vida:</b> &minus;1 coraz&oacute;n, sin bajar de 1.</p><p>🕳️ <b>Robo:</b> elimina un power temporal activo o quita un nivel de Da&ntilde;o eterno, Cadencia eterna o Multidisparo.</p><p>🔪 <b>Da&ntilde;o debilitado:</b> &minus;1 de da&ntilde;o permanente por nivel. El da&ntilde;o nunca baja de 1.</p><p>💤 <b>Cadencia invertida:</b> aumenta un 18% el tiempo entre disparos por nivel, permanentemente.</p></details><details class="guide-sub"><summary>Powers especiales</summary><p>💣 <b>Explosiones (12 s):</b> tus burbujas explotan al impactar y da&ntilde;an a los virus cercanos, jefes incluidos.</p><p>❄️ <b>Congelar (5 s):</b> los virus se mueven al 8% de su velocidad. Se pausan las tandas normales y la aparici&oacute;n programada de jefes; los jefes Glot&oacute;n Supremo y Bombardero todav&iacute;a pueden invocar sus propios virus. Mientras dura, los potenciadores que est&aacute;n en el mapa y los que ten&eacute;s activos (Da&ntilde;o, R&aacute;pido, Doble tiro, Explosiones y Escudo) se consumen 4 veces m&aacute;s lento; Furia y Lentitud siguen a su ritmo normal. En Aventura el hielo cubre todo el mapa, no solo lo que ves en pantalla.</p><p>🛡️ <b>Escudo (8 s):</b> vos y tus aliados no reciben da&ntilde;o. Si un jefe te toca, rebota.</p><p>🦠 <b>Contagio global (8 s):</b> el da&ntilde;o que le hagas a un virus tambi&eacute;n se aplica a los dem&aacute;s. Es un power especial temporal, no un exclusivo de jefe.</p><p>🪖 <b>Escudo (15 s, Hardcore):</b> versi&oacute;n normal del escudo que aparece en lugar de Vida extra; no es dorado y no aparece en las arenas especiales de jefes.</p><p>☣️ <b>Limpieza:</b> elimina a los virus que no son jefes en pantalla y le quita 5 de vida al jefe (el Tanque recibe la mitad).</p></details><details class="guide-sub"><summary>Powers malos (rojos)</summary><p>💨 <b>Furia:</b> los virus se mueven un 60% m&aacute;s r&aacute;pido durante 8 s.</p><p>🧬 <b>Mutaci&oacute;n:</b> todos los virus en pantalla, incluidos los jefes, ganan +1 de vida actual y m&aacute;xima.</p><p>🦠 <b>Plaga:</b> aparecen 5 virus de golpe.</p><p>🐌 <b>Lentitud:</b> dispar&aacute;s 2,5 veces m&aacute;s lento durante 8 s.</p><p>🌬️ <b>Tos:</b> power malo que aparece con frecuencia durante la batalla contra Tuberculosis. Al tocarlo, la pantalla queda casi completamente oscura durante 5 s.</p></details><details class="guide-sub"><summary>Mejoras de jefe</summary><p>Se elige 1 entre 3 al vencer un jefe que da recompensa. Son permanentes y acumulables; algunas tienen un nivel m&aacute;ximo.</p><p>&harr;️ <b>Disparo trasero:</b> junto con tus disparos normales, agrega m&aacute;s burbujas y distribuye todos los disparos uniformemente en los 360&deg;. La separaci&oacute;n es 360&deg; dividido por la cantidad total de burbujas.</p><p>🔀 <b>Burbuja triple:</b> las burbujas se dividen en 3 mientras vuelan (hasta nivel 3).</p><p>🎯 <b>Teledirigidas:</b> las burbujas buscan al virus m&aacute;s cercano a la l&iacute;nea de direcci&oacute;n hacia la que apuntaste.</p><p>🔥 <b>Mantener apretado:</b> si dej&aacute;s el dedo apretado, dispar&aacute;s sin parar; cada nivel aumenta la velocidad de disparo (hasta nivel 4).</p><p>🫁 <b>Dash (8 s):</b> al desbloquearlo tras vencer a Tuberculosis, pod&eacute;s mantener la pantalla apretada para disparar sin parar y te mov&eacute;s un 25% m&aacute;s r&aacute;pido durante 8 segundos.</p><p>🏹 <b>Perforantes:</b> cada nivel permite que una burbuja atraviese 1 virus adicional.</p><p>🫧 <b>Burbujas grandes:</b> aumenta su tama&ntilde;o y suma +1 de da&ntilde;o por nivel (hasta nivel 5).</p><p>⭕️ <b>Onda expansiva:</b> cada nivel aumenta un 35% el radio de las explosiones.</p><p>🧽 <b>Jab&oacute;n resistente:</b> suma +2 corazones y aumenta en 2 el m&aacute;ximo de vidas. No aparece en Hardcore.</p><p>🧼 <b>Jab&oacute;n aliado:</b> un jab&oacute;n que dispara solo y prioriza a los jefes. Tiene 3 vidas; pod&eacute;s tener hasta 3 aliados en partidas normales. En Creativo no hay un l&iacute;mite fijo, pero cantidades enormes pueden trabar o cerrar el juego.</p></details><details class="guide-sub"><summary>Powers exclusivos</summary><p>Al vencer un jefe que da recompensa, cada una de las 3 cartas tiene un 2% de probabilidad de ser uno de estos poderes. En Aventura, cada jefe tiene un 5% de probabilidad de soltar directamente un exclusivo en vez de una mejora de jefe. Son permanentes y se acumulan por niveles.</p><p>🧨 <b>Bombardeo eterno:</b> todas tus burbujas explotan al impactar. Cada nivel aumenta el radio y el da&ntilde;o.</p><p>⛈️ <b>Tormenta el&eacute;ctrica:</b> cada impacto lanza un rayo que rebota entre virus cercanos: 5 rebotes en el nivel 1 y +3 por nivel. Con Perforantes, cada virus atravesado tambi&eacute;n puede activar rayos.</p><p>🕰️ <b>Tiempo absoluto:</b> cada cierto tiempo congela a todos los virus mientras vos segu&iacute;s disparando. Cada nivel aumenta la duraci&oacute;n y reduce la espera.</p><p>🪐 <b>&Oacute;rbita destructiva:</b> 5 bombas orbitan tu jab&oacute;n y explotan al tocar un virus; cada bomba se regenera a los 4 s. Hacen 2&times; el da&ntilde;o de tus burbujas y explotan en el mismo radio que las burbujas con Explosiones. Onda expansiva agranda el &aacute;rea.</p><p>🌀 <b>Aura aniquiladora:</b> cada 15 s sale un anillo desde el centro que da&ntilde;a una vez a cada virus que toca, jefes incluidos. En el nivel 1 hace 5&times; tu da&ntilde;o; cada nivel suma 1 al multiplicador y reduce el intervalo un 33%.</p><p>🦟 <b>Mosquito aliado (exclusivo dorado):</b> se desbloquea al derrotar al Dengue. Al recogerlo, tu pr&oacute;ximo disparo invoca una larva que evoluciona en un mosquito aliado con 3 vidas. Ataca hasta 10 virus normales y los elimina al instante; no ataca jefes. Los virus pueden da&ntilde;arlo si lo alcanzan antes de que &eacute;l los ataque. Los virus divisores conservan su divisi&oacute;n.</p><p>🦟 <b>Enjambre de mosquitos:</b> power exclusivo del combate contra el Dengue. Hace que el jefe invoque un grupo de mosquitos.</p></details></details><details class="guide-major"><summary>🎨 PERSONALIZACI&Oacute;N</summary><details class="guide-sub"><summary>4. Personalizaci&oacute;n</summary><p>En Personalizar pod&eacute;s cambiar forma, color, texto, forma de burbuja, acabado y estela. La estela cl&aacute;sica de burbujas est&aacute; disponible desde el comienzo y sigue tanto al jab&oacute;n como a sus disparos.</p></details></details><details class="guide-major"><summary>⚙️ AJUSTES Y CONTROLES</summary><details class="guide-sub"><summary>5. Ajustes y controles</summary><p>Configuraci&oacute;n permite modificar audio, gr&aacute;ficos, shaders, resoluci&oacute;n, controles t&aacute;ctiles y mando. Los shaders afectan a toda la escena, incluidos poderes, escudos, explosiones y efectos visuales.</p></details><details class="guide-sub"><summary>Configuraci&oacute;n (⚙️ arriba a la derecha)</summary><p><b>Personalizar:</b> forma y color del jab&oacute;n, color libre, forma de las burbujas, fondo o imagen propia, texto del jab&oacute;n (hasta 6 caracteres) y resoluci&oacute;n.</p><p><b>Movimiento:</b> la palanquita aparece &uacute;nicamente en celulares y solo cuando est&aacute; seleccionado Movimiento con palanca. Si activ&aacute;s Movimiento con el dedo, la palanquita desaparece y arrastr&aacute;s el jab&oacute;n directamente. En PC no se muestra la palanquita; se usa teclado o mando, o pod&eacute;s elegir Movimiento con el dedo.</p><p><b>Controles:</b> las flechas disparan hacia arriba, abajo, izquierda y derecha; Espacio dispara hacia el puntero. En Aventura, WASD y las flechas mueven el jab&oacute;n; E dispara. Pod&eacute;s cambiar las teclas (no se pueden repetir) y restablecerlas. Esc cancela el cambio de tecla.</p><p><b>Part&iacute;culas visuales:</b> activ&aacute; o desactiv&aacute; los destellos de impactos, explosiones y estelas desde Ajustes. Vienen activadas por defecto. Las part&iacute;culas que forman parte de las mec&aacute;nicas de los jefes no se ocultan.</p><p><b>Modo Rendimiento:</b> solo reduce el coste gr&aacute;fico (incluidas las part&iacute;culas visuales, que se suspenden autom&aacute;ticamente). No cambia la cantidad de enemigos, sus divisiones, vida, da&ntilde;o, velocidad, habilidades, aparici&oacute;n, poderes, colisiones, tiempos ni dificultad. No otorga ventajas ni desventajas; la simulaci&oacute;n es la misma.</p><p><b>Velocidad del jab&oacute;n:</b> en Creativo, pesta&ntilde;a Ajustes, pod&eacute;s cambiar la velocidad de movimiento del jab&oacute;n en Aventura creativa.</p><p><b>Audio:</b> en Ajustes pod&eacute;s activar o desactivar los efectos, ajustar su volumen, activar o quitar la m&uacute;sica original de fondo y regular su volumen por separado.</p><p><b>Distinci&oacute;n visual:</b> agrega contornos m&aacute;s marcados a virus y burbujas.</p><p><b>F3 (en PC):</b> muestra FPS, virus activos, burbujas/proyectiles, aliados, part&iacute;culas, resoluci&oacute;n del &aacute;rea de juego y estado del Modo Rendimiento.</p></details><details class="guide-sub"><summary>Qu&eacute; hereda tu aliado</summary><p>El aliado dispara con tus modificadores de da&ntilde;o, multidisparo, disparo trasero, burbuja triple, perforantes, teledirigidas, burbujas grandes y explosiones. Tambi&eacute;n le afectan Cadencia eterna, Cadencia invertida, Da&ntilde;o debilitado, Disparo r&aacute;pido, Lentitud, Escudo y Vida extra.</p></details></details><details class="guide-major"><summary>🧩 CREATIVO</summary><details class="guide-sub"><summary>Modo creativo</summary><p>Desde el men&uacute; principal eleg&iacute;s Aventura creativa o Defensa creativa. Ten&eacute;s vidas infinitas y un panel 🛠️ para activar la aparici&oacute;n autom&aacute;tica de virus, jefes y powers; invocar virus, virus especiales o jefes; sumar powers, mejoras y poderes exclusivos; y ajustar tama&ntilde;os, velocidades, da&ntilde;o, cadencia y multiplicador de clics (&times;1, &times;5, &times;10, &times;50, &times;100 o &times;500). En los ajustes de Creativo tambi&eacute;n pod&eacute;s modificar la velocidad del jab&oacute;n. Los sorteos aleatorios cambian las estad&iacute;sticas y otorgan entre 3 y 8 modificadores aleatorios en cantidades aleatorias.</p><p>En Creativo no hay un l&iacute;mite fijo de aliados, virus ni cantidades de modificadores. Al superar valores recomendados, el juego te advierte antes de continuar; cantidades enormes pueden provocar lag o cerrar la pesta&ntilde;a. El juego se pausa mientras el panel est&aacute; abierto; desde el panel pod&eacute;s administrar virus, powers y ajustes.</p></details></details><div id="guideCodes"></div></div><button class="bk" onclick="document.getElementById('guide').style.display='none'">Volver</button></div></div>
 <button aria-label="Modo creativo" id="cbtn" title="Modo creativo">🛠️</button>
 <div id="cpanel"><div class="gbox"><h2>🎮 Modo creativo</h2><div class="gbody" id="cbody"></div><button class="bk" id="cClose">Cerrar</button></div></div>
 <div id="custom"><div class="gbox"><h2>Personalizar</h2><div class="gbody" id="cusbody"></div><button class="bk" id="cusClose">Listo</button></div></div>
@@ -1907,7 +1907,7 @@ function showStart(){
       '<button id="bSettings" aria-label="Configuración" title="Configuración"><span class="home-icon">⚙️</span></button>'+
       '<button id="bGuide" aria-label="Guía" title="Guía"><span class="home-icon home-guide-icon">!</span></button>'+
       '<button id="bAdmin" aria-label="Códigos" title="Códigos"><span class="home-icon">⌨️</span></button></div>'+
-    '<div class="home-logo" title="¿Hay algo oculto?"><span class="home-logo-soap">SOAP</span><span class="home-logo-adventures">ADVENTURES</span><span class="home-logo-version">v.8.52</span></div><div class="home-shell">'+
+    '<div class="home-logo" title="¿Hay algo oculto?"><span class="home-logo-soap">SOAP</span><span class="home-logo-adventures">ADVENTURES</span><span class="home-logo-version">v.8.62</span></div><div class="home-shell">'+
     '<div class="home-left"><div class="home-soap-wrap">'+
       '<button class="home-soap" id="homeSoap" aria-label="Personalizar jabón"><canvas class="soap-preview-canvas" id="homeSoapCanvas" aria-hidden="true"></canvas><span class="soap-inner" id="homeSoapText">SOAP</span></button>'+
       '<div class="home-name" id="homeName" aria-hidden="true">SOAP</div></div>'+
@@ -4043,7 +4043,7 @@ function showCancerVictory(){
   msg.style.display='flex';msg.style.zIndex='20';const ix=g.adminBossIndex??10,cr=!!g.adminBossCreative;document.getElementById('dengueRetry').onclick=()=>startDengueBoss(ix,cr);document.getElementById('dengueBossMenu').onclick=showBosses;document.getElementById('dengueHome').onclick=exitToMenu;
 }
 function showFinalBossVictory(title,description){
-  box.innerHTML='<h1>🏆 ¡'+title+' derrotado!</h1><p>'+description+'</p><p>Completaste uno de los dos BOSSES FINALES de Soap Adventures v.8.52.</p><div class="mbtns"><button id="finalRetry">Repetir BOSS</button><button id="finalBossMenu">BOSSES</button><button id="finalHome">Menú</button></div>';
+  box.innerHTML='<h1>🏆 ¡'+title+' derrotado!</h1><p>'+description+'</p><p>Completaste uno de los dos BOSSES FINALES de Soap Adventures v.8.62.</p><div class="mbtns"><button id="finalRetry">Repetir BOSS</button><button id="finalBossMenu">BOSSES</button><button id="finalHome">Menú</button></div>';
   msg.style.display='flex';msg.style.zIndex='20';const ix=g.adminBossIndex,cr=!!g.adminBossCreative;
   document.getElementById('finalRetry').onclick=()=>startDengueBoss(ix,cr);
   document.getElementById('finalBossMenu').onclick=showBosses;
@@ -5192,7 +5192,7 @@ function renderSettings(){
 
 function diagnosticReport(){
   const lines=[
-    'Soap Adventures v.8.52',
+    'Soap Adventures v.8.62',
     'Navegador: '+navigator.userAgent,
     'Pantalla: '+window.innerWidth+'×'+window.innerHeight,
     'Pixel ratio: '+(window.devicePixelRatio||1),
@@ -5768,6 +5768,670 @@ scheduleLoop();
     window.SoapAudio.click();
     const D = window.SOAP_DEVICE; if (D) D.haptic(8);
   }, { capture: true, passive: true });
+})();
+
+</script>
+<script>
+/* v8.62 — Laboratorio evolutivo: cuatro poblaciones independientes que entrenan
+   copias aisladas del motor real de Aventura mientras el usuario juega. */
+(() => {
+  'use strict';
+
+  const BOT_KEY = 'soapEvolutionV1';
+  const BOT_TARGET_SCORE = 10000000;
+  const BOT_POP_SIZE = 20;
+  const BOT_ELITES = 2;
+  const BOT_INPUTS = 28;
+  const BOT_HIDDEN = 10;
+  const BOT_OUTPUTS = 5; // mover X/Y, apuntar X/Y y disparar
+  const BOT_W1 = BOT_INPUTS * BOT_HIDDEN;
+  const BOT_B1 = BOT_W1;
+  const BOT_W2 = BOT_B1 + BOT_HIDDEN;
+  const BOT_B2 = BOT_W2 + BOT_HIDDEN * BOT_OUTPUTS;
+  const BOT_GENE_COUNT = BOT_B2 + BOT_OUTPUTS;
+  const BOT_DT = 0.05; // mismo paso máximo que usa el bucle normal del juego
+  const BOT_INTERVAL_MS = 100;
+  const BOT_BUDGET_MS = 3.5;
+  const BOT_MAX_STEPS_PER_BATCH = 8;
+  const BOT_DIFFS = [
+    { key: 'easy', label: 'Fácil', color: '#4c9b72' },
+    { key: 'mid', label: 'Medio', color: '#5275c9' },
+    { key: 'hard', label: 'Difícil', color: '#d18a38' },
+    { key: 'core', label: 'Hardcore', color: '#b84b62' }
+  ];
+
+  let botEnabled = true;
+  try { botEnabled = localStorage.getItem('soapEvolutionEnabled') !== '0'; } catch (_) {}
+  let botCursor = 0;
+  let botTimer = 0;
+  let botLabReturnPaused = false;
+  let lastBotHudRefresh = 0;
+
+  function botRng(state) {
+    let x = state.value >>> 0;
+    x ^= x << 13; x ^= x >>> 17; x ^= x << 5;
+    state.value = x >>> 0;
+    return state.value / 4294967296;
+  }
+  function botGauss(rng) {
+    const u = Math.max(1e-9, rng()), v = Math.max(1e-9, rng());
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+  function botClamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function botFmt(n) { return Math.max(0, Math.floor(Number(n) || 0)).toLocaleString('es-AR'); }
+  function botFmtTime(t) {
+    const n = Math.max(0, Math.floor(Number(t) || 0));
+    const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), s = n % 60;
+    return h ? `${h} h ${m} min` : m ? `${m} min ${s} s` : `${s} s`;
+  }
+  function botBaseGenome() {
+    const genes = Array(BOT_GENE_COUNT).fill(0);
+    const set1 = (h, i, v) => { genes[h * BOT_INPUTS + i] = v; };
+    const set2 = (o, h, v) => { genes[BOT_W2 + o * BOT_HIDDEN + h] = v; };
+
+    // Capa oculta: vector de amenazas, bordes, objetivo, power y rumbo exploratorio.
+    for (let s = 0; s < 8; s++) {
+      const a = s * Math.PI / 4;
+      set1(0, 6 + s, Math.cos(a));
+      set1(1, 6 + s, Math.sin(a));
+    }
+    set1(2, 14, 1); set1(2, 15, -1);
+    set1(3, 16, 1); set1(3, 17, -1);
+    set1(4, 0, 1); set1(5, 1, 1);
+    set1(6, 18, 1); set1(7, 19, 1);
+    set1(8, 26, 1); set1(9, 27, 1);
+
+    // Política inicial razonable: evitar amenazas, recoger mejoras y apuntar a objetivos.
+    set2(0, 0, -1.15); set2(0, 2, 1.15); set2(0, 4, -.22); set2(0, 6, .32); set2(0, 8, .28);
+    set2(1, 1, -1.15); set2(1, 3, 1.15); set2(1, 5, -.22); set2(1, 7, .32); set2(1, 9, .28);
+    set2(2, 4, 1.35); set2(2, 0, .08);
+    set2(3, 5, 1.35); set2(3, 1, .08);
+    genes[BOT_B2 + 4] = 1.15;
+    return genes;
+  }
+  function botMutatedBaseline(pool, amount) {
+    const base = botBaseGenome();
+    const rng = () => botRng(pool.gaState);
+    for (let i = 0; i < base.length; i++) base[i] += botGauss(rng) * amount;
+    return base;
+  }
+  function botNewPool(def) {
+    const seed = (Math.floor(Math.random() * 0xffffffff) ^ (Date.now() >>> 0)) >>> 0 || 1;
+    const pool = {
+      key: def.key, label: def.label, generation: 1, index: 0,
+      completed: 0, wins: 0, defeats: 0, incomplete: 0,
+      bestEver: null, genomes: [], active: false, runSeed: null,
+      gaState: { value: (seed ^ 0x9e3779b9) >>> 0 || 1 }
+    };
+    pool.genomes = Array.from({ length: BOT_POP_SIZE }, (_, i) => ({
+      genes: botMutatedBaseline(pool, i === 0 ? 0.025 : 0.15),
+      fitness: null, score: 0, time: 0, bosses: 0, wave: 1, outcome: 'pendiente'
+    }));
+    return pool;
+  }
+  function botValidGenome(g) {
+    return g && Array.isArray(g.genes) && g.genes.length === BOT_GENE_COUNT &&
+      g.genes.every(x => Number.isFinite(x));
+  }
+  function botLoadPools() {
+    let stored = null;
+    try { stored = JSON.parse(localStorage.getItem(BOT_KEY) || 'null'); } catch (_) {}
+    const pools = {};
+    for (const def of BOT_DIFFS) {
+      const src = stored && stored.pools && stored.pools[def.key];
+      if (src && Array.isArray(src.genomes) && src.genomes.length === BOT_POP_SIZE && src.genomes.every(botValidGenome)) {
+        const seed = Number(src.gaSeed) >>> 0 || 1;
+        const p = {
+          key: def.key, label: def.label,
+          generation: Math.max(1, Math.floor(src.generation || 1)),
+          index: botClamp(Math.floor(src.index || 0), 0, BOT_POP_SIZE - 1),
+          completed: Math.max(0, Math.floor(src.completed || 0)),
+          wins: Math.max(0, Math.floor(src.wins || 0)),
+          defeats: Math.max(0, Math.floor(src.defeats || 0)),
+          incomplete: Math.max(0, Math.floor(src.incomplete || 0)),
+          bestEver: src.bestEver && botValidGenome(src.bestEver) ? src.bestEver : null,
+          genomes: src.genomes,
+          active: !!src.active,
+          runSeed: Number.isFinite(src.runSeed) ? (Number(src.runSeed) >>> 0) : null,
+          gaState: { value: seed }
+        };
+        if (p.active) {
+          // Un cierre/recarga no cuenta como derrota; el mismo individuo vuelve a intentarlo.
+          p.incomplete++;
+          p.active = false;
+        }
+        pools[def.key] = p;
+      } else {
+        pools[def.key] = botNewPool(def);
+      }
+    }
+    return pools;
+  }
+  const BOT_POOLS = botLoadPools();
+
+  function botSave() {
+    const data = { schema: 1, enabled: botEnabled, pools: {} };
+    for (const def of BOT_DIFFS) {
+      const p = BOT_POOLS[def.key];
+      data.pools[def.key] = {
+        generation: p.generation, index: p.index,
+        completed: p.completed, wins: p.wins, defeats: p.defeats, incomplete: p.incomplete,
+        bestEver: p.bestEver, genomes: p.genomes,
+        active: p.active, runSeed: p.runSeed,
+        gaSeed: p.gaState.value >>> 0
+      };
+    }
+    try { localStorage.setItem(BOT_KEY, JSON.stringify(data)); } catch (e) {
+      console.warn('Soap Evolution: no se pudo guardar la población; seguirá entrenando durante esta sesión.', e);
+    }
+  }
+
+  function botForward(genes, input) {
+    const hidden = new Array(BOT_HIDDEN);
+    for (let h = 0; h < BOT_HIDDEN; h++) {
+      let sum = genes[BOT_B1 + h];
+      const off = h * BOT_INPUTS;
+      for (let i = 0; i < BOT_INPUTS; i++) sum += genes[off + i] * input[i];
+      hidden[h] = Math.tanh(sum);
+    }
+    const out = new Array(BOT_OUTPUTS);
+    for (let o = 0; o < BOT_OUTPUTS; o++) {
+      let sum = genes[BOT_B2 + o];
+      const off = BOT_W2 + o * BOT_HIDDEN;
+      for (let h = 0; h < BOT_HIDDEN; h++) sum += genes[off + h] * hidden[h];
+      out[o] = Math.tanh(sum);
+    }
+    return out;
+  }
+
+  function botVisibleTargets() {
+    const list = [];
+    const halfW = W * .5, halfH = H * .5;
+    for (const v of g.viruses) {
+      if (!v || v.dead || !Number.isFinite(v.x) || !Number.isFinite(v.y)) continue;
+      const dx = v.x - PX, dy = v.y - PY;
+      // El bot solo recibe información de enemigos que están dentro de la pantalla del jugador.
+      if (Math.abs(dx) > halfW || Math.abs(dy) > halfH) continue;
+      list.push({ v, dx, dy, d: Math.hypot(dx, dy) });
+    }
+    list.sort((a, b) => a.d - b.d);
+    return list;
+  }
+  function botObserve(bot) {
+    const input = Array(BOT_INPUTS).fill(0);
+    const visible = botVisibleTargets();
+    const scale = Math.max(1, Math.max(W, H) * .62);
+    for (let i = 0; i < Math.min(3, visible.length); i++) {
+      input[i * 2] = botClamp(visible[i].dx / scale, -1, 1);
+      input[i * 2 + 1] = botClamp(visible[i].dy / scale, -1, 1);
+    }
+    const dangerRange = Math.max(1, Math.min(W, H) * .72);
+    for (const t of visible) {
+      if (t.d >= dangerRange) continue;
+      let severity = t.v.boss ? 1.35 : (['div', 'pad', 'todo'].includes(t.v.type) ? 1.2 :
+        (t.v.type === 'bmb' || t.v.btype === 'bomb' ? 1.15 : 1));
+      const pressure = (1 - t.d / dangerRange) * severity;
+      const sector = ((Math.round(Math.atan2(t.dy, t.dx) / (Math.PI / 4)) % 8) + 8) % 8;
+      input[6 + sector] = Math.min(1.5, input[6 + sector] + pressure);
+    }
+    const edge = Math.max(1, Math.min(220 * S, MAP * .2));
+    input[14] = botClamp(1 - PX / edge, 0, 1);
+    input[15] = botClamp(1 - (MAP - PX) / edge, 0, 1);
+    input[16] = botClamp(1 - PY / edge, 0, 1);
+    input[17] = botClamp(1 - (MAP - PY) / edge, 0, 1);
+
+    let nearestPower = null, powerDist = Infinity;
+    for (const p of g.powers) {
+      if (!p || p.dead || !Number.isFinite(p.x) || !Number.isFinite(p.y)) continue;
+      const dx = p.x - PX, dy = p.y - PY, d = Math.hypot(dx, dy);
+      if (Math.abs(dx) > halfW || Math.abs(dy) > halfH) continue;
+      if (d < powerDist) { powerDist = d; nearestPower = { dx, dy }; }
+    }
+    if (nearestPower) {
+      input[18] = botClamp(nearestPower.dx / scale, -1, 1);
+      input[19] = botClamp(nearestPower.dy / scale, -1, 1);
+    }
+    input[20] = botClamp((g.lives || 0) / Math.max(1, D.lives || 1), 0, 1);
+    input[21] = botClamp((g.ammo || 0) / Math.max(1, g.ammoMax || 1), 0, 1);
+    input[22] = botClamp(Math.log1p(g.wave || 1) / Math.log(13), 0, 1);
+    input[23] = g.advPhase === 'boss' ? 1 : 0;
+    input[24] = botClamp(visible.length / 12, 0, 1);
+    input[25] = botClamp(Math.log1p(g.score || 0) / Math.log1p(BOT_TARGET_SCORE), 0, 1);
+
+    if (g.t >= bot.nextWander) {
+      bot.wanderAngle = botRng(bot.rng) * Math.PI * 2;
+      bot.nextWander = g.t + 3 + botRng(bot.rng) * 2;
+    }
+    input[26] = Math.cos(bot.wanderAngle);
+    input[27] = Math.sin(bot.wanderAngle);
+    return { input, visible };
+  }
+
+  function botTargetOnRay(visible, dx, dy) {
+    let best = null, bestScore = Infinity;
+    for (const t of visible) {
+      const along = t.dx * dx + t.dy * dy;
+      if (along <= 0) continue;
+      const perp = Math.abs(t.dx * dy - t.dy * dx);
+      const tolerance = (t.v.r || 18 * S) + 36 * S;
+      if (perp > tolerance) continue;
+      const score = perp + along * .012 - (t.v.boss ? 65 * S : 0);
+      if (score < bestScore) { bestScore = score; best = t; }
+    }
+    return best;
+  }
+
+  function botCreateRun(pool) {
+    const save = {
+      g, D, MAP, PX, PY, FACE, MOVE, DK, PADAX, PADAY, PADRX, PADRY, PADHELD, FT, mpos,
+      toast: CUSTOM_TOAST_TIMER,
+      random: Math.random
+    };
+    const runSeed = pool.runSeed == null ? 1 : pool.runSeed;
+    const bot = {
+      g: null, px: 0, py: 0, face: -Math.PI / 2,
+      move: { x: 0, y: 0 }, dk: {}, rng: { value: runSeed >>> 0 || 1 },
+      wanderAngle: 0, nextWander: 3, startedAtScore: 0
+    };
+    try {
+      D = ADV_DIFFS[pool.key] || ADV_DIFFS.mid;
+      MAP = 3200;
+      Math.random = () => botRng(bot.rng);
+      reset();
+      g.adv = true;
+      g.wave = 1;
+      g.advPhase = 'pre';
+      g.advT = ADV_PRE;
+      g.advQuota = advQuota(1);
+      g.advBossLeft = Math.round(g.advQuota * (.2 + Math.random() * .6));
+      g.advPowT = .5;
+      g.nextBoss = 1e9;
+      g.bossWaveCount = 0;
+      g.started = true;
+      g.over = false;
+      g.paused = false;
+      g.botSimulation = true;
+      g.botOutcome = null;
+      // Los bots no heredan ventajas administrativas del perfil del jugador.
+      g.adminDmg = false; g.adminExplode = false; g.adminVirusPending = false;
+      const botUnlocks = new Set(Array.isArray(UNLOCKED_BOSS_POWERS) ? UNLOCKED_BOSS_POWERS : []);
+      if (CONTAGION_UNLOCKED) botUnlocks.add('contagion');
+      if (TUBERCULOSIS_DASH_UNLOCKED) botUnlocks.add('dash');
+      if (GIFT_UNLOCKED) botUnlocks.add('gift');
+      g.botUnlockedPowers = [...botUnlocks];
+      PX = MAP / 2; PY = MAP / 2; FACE = -Math.PI / 2;
+      MOVE = { x: 0, y: 0 }; DK = {};
+      PADAX = PADAY = PADRX = PADRY = 0; PADHELD = false;
+      FT = null; mpos = { x: -1, y: -1 };
+      bot.g = g; bot.px = PX; bot.py = PY; bot.face = FACE;
+      bot.startedAtScore = Number(g.score) || 0;
+      if (bossPowerUnlocked('malariaStartDash') && CUST.malariaDashEnabled !== false) g.fx.dash = 8;
+      bot.wanderAngle = Math.random() * Math.PI * 2;
+      return bot;
+    } finally {
+      g = save.g; D = save.D; MAP = save.MAP; PX = save.PX; PY = save.PY; FACE = save.FACE;
+      MOVE = save.MOVE; DK = save.DK; PADAX = save.PADAX; PADAY = save.PADAY; PADRX = save.PADRX; PADRY = save.PADRY;
+      PADHELD = save.PADHELD; FT = save.FT; mpos = save.mpos; CUSTOM_TOAST_TIMER = save.toast; Math.random = save.random;
+    }
+  }
+
+  function botStartRun(pool) {
+    if (pool.index >= BOT_POP_SIZE) botBreedNextGeneration(pool);
+    if (pool.runSeed == null) {
+      const seed = botRng(pool.gaState) * 0xffffffff;
+      pool.runSeed = Math.floor(seed) >>> 0 || 1;
+    }
+    pool.runtime = botCreateRun(pool);
+    pool.active = true;
+    botSave();
+  }
+
+  function botCompleteRun(pool, outcome) {
+    const run = pool.runtime;
+    if (!run || !run.g) return;
+    const score = Math.max(0, Number(run.g.score) || 0);
+    const time = Math.max(0, Number(run.g.t) || 0);
+    const bosses = Math.max(0, Number(run.g.bossKills) || 0);
+    const wave = Math.max(1, Number(run.g.wave) || 1);
+    const fitness = outcome === 'victoria'
+      ? 1e12 + score + bosses * 100000 + time
+      : score + bosses * 12000 + wave * 1200 + time * 8;
+    const genome = pool.genomes[pool.index];
+    genome.fitness = fitness; genome.score = score; genome.time = time;
+    genome.bosses = bosses; genome.wave = wave; genome.outcome = outcome;
+    pool.completed++;
+    if (outcome === 'victoria') pool.wins++;
+    else pool.defeats++;
+    if (!pool.bestEver || fitness > (pool.bestEver.fitness || -Infinity)) {
+      pool.bestEver = {
+        genes: genome.genes.slice(), fitness, score, time, bosses, wave,
+        outcome, generation: pool.generation
+      };
+    }
+    pool.index++;
+    pool.active = false;
+    pool.runtime = null;
+    pool.runSeed = null;
+    if (pool.index >= BOT_POP_SIZE) botBreedNextGeneration(pool);
+    botSave();
+  }
+
+  function botMarkIncomplete(pool, error) {
+    pool.incomplete++;
+    pool.active = false;
+    pool.runtime = null;
+    // No se penaliza al genoma ni se incrementa el índice: no hubo derrota real.
+    pool.runSeed = null;
+    pool.lastError = String(error && error.message || error || 'Interrupción').slice(0, 140);
+    botSave();
+  }
+
+  function botBreedNextGeneration(pool) {
+    const ranked = pool.genomes.slice().sort((a, b) => (b.fitness ?? -Infinity) - (a.fitness ?? -Infinity));
+    const next = [];
+    for (let i = 0; i < BOT_ELITES; i++) {
+      const e = ranked[i] || ranked[0];
+      next.push({ genes: e.genes.slice(), fitness: null, score: 0, time: 0, bosses: 0, wave: 1, outcome: 'pendiente' });
+    }
+    const rng = () => botRng(pool.gaState);
+    const tournament = () => {
+      const limit = Math.max(BOT_ELITES, Math.ceil(BOT_POP_SIZE * .6));
+      let best = ranked[Math.floor(rng() * limit)];
+      for (let k = 0; k < 3; k++) {
+        const candidate = ranked[Math.floor(rng() * limit)];
+        if ((candidate.fitness ?? -Infinity) > (best.fitness ?? -Infinity)) best = candidate;
+      }
+      return best;
+    };
+    const mutationRate = Math.max(.045, .085 - Math.min(.035, pool.generation * .0008));
+    const mutationSigma = Math.max(.10, .22 - Math.min(.10, pool.generation * .002));
+    while (next.length < BOT_POP_SIZE - 1) {
+      const a = tournament(), b = tournament();
+      const genes = new Array(BOT_GENE_COUNT);
+      for (let i = 0; i < genes.length; i++) {
+        let value = rng() < .5 ? a.genes[i] : b.genes[i];
+        if (rng() < mutationRate) value += botGauss(rng) * mutationSigma;
+        if (rng() < .002) value = botGauss(rng) * .55;
+        genes[i] = botClamp(value, -4.5, 4.5);
+      }
+      next.push({ genes, fitness: null, score: 0, time: 0, bosses: 0, wave: 1, outcome: 'pendiente' });
+    }
+    next.push({
+      genes: botMutatedBaseline(pool, .16), fitness: null, score: 0,
+      time: 0, bosses: 0, wave: 1, outcome: 'explorador'
+    });
+    pool.genomes = next;
+    pool.generation++;
+    pool.index = 0;
+    pool.active = false;
+    pool.runtime = null;
+  }
+
+  const BOT_BASE_SFX = sfxPlay;
+  sfxPlay = function () { if (g && g.botSimulation) return; return BOT_BASE_SFX.apply(this, arguments); };
+  const BOT_BASE_TOAST = showGameToast;
+  showGameToast = function () { if (g && g.botSimulation) return; return BOT_BASE_TOAST.apply(this, arguments); };
+  const BOT_BASE_MILESTONES = checkCreativeMilestones;
+  checkCreativeMilestones = function () { if (g && g.botSimulation) return; return BOT_BASE_MILESTONES.apply(this, arguments); };
+  const BOT_BASE_CUSTOM = updateCustomCommands;
+  updateCustomCommands = function (dt) { if (g && g.botSimulation) return; return BOT_BASE_CUSTOM.apply(this, arguments); };
+  const BOT_BASE_PARTICLES = particlesEnabled;
+  particlesEnabled = function () { if (g && g.botSimulation) return false; return BOT_BASE_PARTICLES.apply(this, arguments); };
+  const BOT_BASE_UNLOCK = unlockBossPower;
+  unlockBossPower = function (key) {
+    if (g && g.botSimulation) {
+      if (!Array.isArray(g.botUnlockedPowers)) g.botUnlockedPowers = [];
+      if (!g.botUnlockedPowers.includes(key)) g.botUnlockedPowers.push(key);
+      return true;
+    }
+    return BOT_BASE_UNLOCK.apply(this, arguments);
+  };
+  const BOT_BASE_POWER_UNLOCKED = bossPowerUnlocked;
+  bossPowerUnlocked = function (key) {
+    if (g && g.botSimulation) return Array.isArray(g.botUnlockedPowers) && g.botUnlockedPowers.includes(key);
+    return BOT_BASE_POWER_UNLOCKED.apply(this, arguments);
+  };
+  const BOT_BASE_GAMEOVER = showGameOver;
+  showGameOver = function (error) {
+    if (g && g.botSimulation) {
+      g.over = true;
+      g.botOutcome = (Number(g.score) || 0) >= BOT_TARGET_SCORE ? 'victoria' : 'derrota';
+      return;
+    }
+    return BOT_BASE_GAMEOVER.apply(this, arguments);
+  };
+
+  function botRunStep(pool) {
+    const saved = {
+      g, D, MAP, PX, PY, FACE, MOVE, DK, PADAX, PADAY, PADRX, PADRY, PADHELD, FT, mpos,
+      toast: CUSTOM_TOAST_TIMER,
+      random: Math.random
+    };
+    try {
+      if (!pool.runtime) botStartRun(pool);
+      const bot = pool.runtime;
+      if (!bot || !bot.g) throw new Error('No se pudo crear la partida aislada');
+      g = bot.g;
+      D = ADV_DIFFS[pool.key] || ADV_DIFFS.mid;
+      MAP = 3200; PX = bot.px; PY = bot.py; FACE = bot.face;
+      MOVE = bot.move; DK = bot.dk;
+      PADAX = PADAY = PADRX = PADRY = 0; PADHELD = false;
+      FT = null;
+      Math.random = () => botRng(bot.rng);
+
+      const observed = botObserve(bot);
+      const out = botForward(pool.genomes[pool.index].genes, observed.input);
+      let mx = out[0], my = out[1], ml = Math.hypot(mx, my);
+      if (ml > 1) { mx /= ml; my /= ml; }
+      if (ml < .06) { mx = 0; my = 0; }
+      MOVE = { x: mx, y: my };
+      bot.move = MOVE;
+
+      update(BOT_DT);
+      if (!g.over && (Number(g.score) || 0) >= BOT_TARGET_SCORE) {
+        g.over = true; g.botOutcome = 'victoria';
+      }
+      if (!g.over && (g.lives || 0) <= 0 && !g.creative) {
+        g.over = true; g.botOutcome = 'derrota';
+      }
+      if (!g.over && out[4] > -.05 && g.cool <= 0) {
+        // Recalcular tras mover al jabón: la dirección de tiro usa posiciones actuales.
+        const currentTargets = botVisibleTargets();
+        let ax = out[2], ay = out[3], al = Math.hypot(ax, ay);
+        if (al < .12) {
+          if (currentTargets.length) { ax = currentTargets[0].dx; ay = currentTargets[0].dy; al = Math.hypot(ax, ay); }
+        }
+        if (al > .001) {
+          ax /= al; ay /= al;
+          const target = botTargetOnRay(currentTargets, ax, ay);
+          if (target) {
+            mpos = { x: PX + ax * 650 * S, y: PY + ay * 650 * S };
+            advFire();
+          }
+        }
+      }
+
+      bot.g = g; bot.px = PX; bot.py = PY; bot.face = FACE;
+      if (g.over) botCompleteRun(pool, g.botOutcome || ((g.score || 0) >= BOT_TARGET_SCORE ? 'victoria' : 'derrota'));
+    } catch (error) {
+      console.warn('Soap Evolution: simulación interrumpida; no se considera derrota.', error);
+      botMarkIncomplete(pool, error);
+    } finally {
+      g = saved.g; D = saved.D; MAP = saved.MAP; PX = saved.PX; PY = saved.PY; FACE = saved.FACE;
+      MOVE = saved.MOVE; DK = saved.DK; PADAX = saved.PADAX; PADAY = saved.PADAY; PADRX = saved.PADRX; PADRY = saved.PADRY;
+      PADHELD = saved.PADHELD; FT = saved.FT; mpos = saved.mpos; CUSTOM_TOAST_TIMER = saved.toast; Math.random = saved.random;
+    }
+  }
+
+  function botUserIsPlaying() {
+    return !!(g && g.started && !g.over && !g.paused && !g.pick && !g.cmenu && !RUNTIME_FAILURE && !document.hidden);
+  }
+  function botTrainerLoop() {
+    const started = performance.now();
+    try {
+      if (botEnabled && botUserIsPlaying()) {
+        const budget = fpsV > 0 && fpsV < 38 ? 1.7 : BOT_BUDGET_MS;
+        let steps = 0;
+        while (steps < BOT_MAX_STEPS_PER_BATCH && performance.now() - started < budget) {
+          const def = BOT_DIFFS[botCursor % BOT_DIFFS.length];
+          botCursor = (botCursor + 1) % BOT_DIFFS.length;
+          botRunStep(BOT_POOLS[def.key]);
+          steps++;
+        }
+      }
+    } catch (error) {
+      console.warn('Soap Evolution: el entrenador se pausó por un error aislado.', error);
+    } finally {
+      botTimer = setTimeout(botTrainerLoop, BOT_INTERVAL_MS);
+    }
+  }
+
+  function botStatusLine(pool) {
+    const current = pool.runtime && pool.runtime.g;
+    if (pool.active && current) {
+      return `Gen. ${pool.generation} · bot ${pool.index + 1}/${BOT_POP_SIZE} · ${botFmt(current.score)} pts · ${botFmtTime(current.t)}`;
+    }
+    return `Gen. ${pool.generation} · próximo bot ${pool.index + 1}/${BOT_POP_SIZE}`;
+  }
+  function botRefreshLab() {
+    const body = document.getElementById('botLabBody');
+    if (!body) return;
+    const cards = BOT_DIFFS.map(def => {
+      const p = BOT_POOLS[def.key];
+      const best = p.bestEver;
+      const status = p.active ? 'ENTRENANDO' : 'EN ESPERA';
+      const current = p.runtime && p.runtime.g;
+      const currentText = current
+        ? `<p class="bot-current">Partida actual: <b>${botFmt(current.score)}</b> puntos · ${botFmtTime(current.t)} · ${current.bossKills || 0} jefes · ola ${current.wave || 1}</p>`
+        : `<p class="bot-current">${p.index >= BOT_POP_SIZE ? 'Preparando generación siguiente' : 'Esperando el próximo turno de simulación'}</p>`;
+      return `<section class="bot-pool"><div class="bot-pool-head"><b>${def.label}</b><span class="bot-state">${status}</span></div><div class="bot-pool-main"><b>Generación ${p.generation}</b><span>Bot ${Math.min(BOT_POP_SIZE, p.index + 1)}/${BOT_POP_SIZE}</span></div>${currentText}<div class="bot-stats"><span>Partidas completas <b>${botFmt(p.completed)}</b></span><span>Victorias <b>${botFmt(p.wins)}</b></span><span>Derrotas <b>${botFmt(p.defeats)}</b></span><span>Incompletas <b>${botFmt(p.incomplete)}</b></span></div><p class="bot-best">Mejor resultado: <b>${best ? botFmt(best.score) + ' puntos' : 'todavía sin partidas completas'}</b>${best ? ` · ${best.bosses} jefes · ${botFmtTime(best.time)} · gen. ${best.generation}` : ''}</p></section>`;
+    }).join('');
+    const status = document.getElementById('botLabStatus');
+    if (status) status.textContent = botEnabled
+      ? (botUserIsPlaying() ? 'Entrenamiento activo en segundo plano' : 'Entrenamiento en pausa: empezá una partida para que avance')
+      : 'Entrenamiento pausado manualmente';
+    const toggle = document.getElementById('botLabToggle');
+    if (toggle) toggle.textContent = botEnabled ? 'Pausar entrenamiento' : 'Reanudar entrenamiento';
+    body.innerHTML = cards;
+  }
+  function botOpenLab() {
+    botLabReturnPaused = !!(g && g.started && g.paused);
+    const panel = document.getElementById('botLab');
+    if (panel) panel.style.display = 'flex';
+    botRefreshLab();
+  }
+  function botCloseLab() {
+    const panel = document.getElementById('botLab');
+    if (panel) panel.style.display = 'none';
+    if (g && g.started && !g.over && !botLabReturnPaused) g.paused = false;
+    botLabReturnPaused = false;
+  }
+  function botToggleTraining() {
+    botEnabled = !botEnabled;
+    try { localStorage.setItem('soapEvolutionEnabled', botEnabled ? '1' : '0'); } catch (_) {}
+    botRefreshLab(); botSave();
+  }
+  function botUpdateBadge() {
+    const badge = document.getElementById('botBadge');
+    if (!badge) return;
+    const inGame = !!(g && g.started);
+    badge.style.display = inGame ? 'block' : 'none';
+    const activeCount = BOT_DIFFS.reduce((n, def) => n + (BOT_POOLS[def.key].active ? 1 : 0), 0);
+    badge.textContent = botEnabled ? `🧬 IA ${activeCount}/4` : '🧬 IA pausada';
+  }
+  function botInjectMenuButton() {
+    const top = document.querySelector('.home-top');
+    if (!top || document.getElementById('bBotLab')) return;
+    const b = document.createElement('button');
+    b.id = 'bBotLab'; b.type = 'button'; b.title = 'Laboratorio evolutivo';
+    b.setAttribute('aria-label', 'Laboratorio evolutivo');
+    b.innerHTML = '<span class="home-icon">🧬</span>';
+    b.onclick = e => { e.preventDefault(); e.stopPropagation(); botOpenLab(); };
+    top.appendChild(b);
+  }
+
+  // Panel independiente: permite revisar a las cuatro poblaciones sin tocar la partida.
+  const style = document.createElement('style');
+  style.textContent = `
+    #botBadge{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:92;display:none;border:0;border-radius:13px;background:rgba(255,255,255,.94);color:#40506c;padding:8px 11px;font:800 12px system-ui,sans-serif;box-shadow:0 4px 14px rgba(25,35,60,.16);touch-action:manipulation}
+    #botLab{position:fixed;inset:0;z-index:190;display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(24,30,49,.68);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+    #botLab .gbox{width:min(560px,100%);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;overflow:hidden}
+    #botLab .gbody{min-height:0;overflow:auto;overscroll-behavior:contain}
+    #botLabStatus{font-weight:800;text-align:center;color:#4865aa;margin:0 0 9px}
+    .bot-pool{background:rgba(255,255,255,.78);border:1px solid #e4e7f0;border-radius:14px;padding:10px 12px;margin:8px 0}
+    .bot-pool-head,.bot-pool-main{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .bot-pool-head>b{font-size:15px;color:#303c56}.bot-state{font-size:10px;font-weight:900;letter-spacing:.7px;color:#5b7a69}
+    .bot-pool-main{margin-top:4px;color:#4b5874;font-size:12px}.bot-current,.bot-best{font-size:12px;line-height:1.35;margin:7px 0 4px!important;color:#48556e}
+    .bot-stats{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:11px;color:#717b8e;margin-top:7px}
+    .bot-stats span{display:flex;justify-content:space-between;gap:6px}.bot-stats b{color:#33425e;font-variant-numeric:tabular-nums}
+    #botLab .bot-lab-note{font-size:12px;line-height:1.45;color:#6b7589;margin:9px 1px}
+    #botLab button{font:750 14px system-ui,sans-serif;border:0;border-radius:12px;background:#edf0f7;color:#35415d;padding:10px 14px;min-height:40px}
+    #botLab #botLabToggle{background:#e9edff;color:#405bd0}
+  `;
+  document.head.appendChild(style);
+
+  const badge = document.createElement('button');
+  badge.id = 'botBadge'; badge.type = 'button'; badge.onclick = botOpenLab;
+  badge.setAttribute('aria-label', 'Ver entrenamiento de IA');
+  document.body.appendChild(badge);
+
+  const panel = document.createElement('div');
+  panel.id = 'botLab';
+  panel.innerHTML = `<div class="gbox"><h2>🧬 Laboratorio evolutivo</h2><div class="gbody"><p id="botLabStatus"></p><div id="botLabBody"></div><p class="bot-lab-note"><b>Cómo entrenan:</b> los cuatro grupos juegan copias aisladas de Aventura con el motor real. Cada uno tiene 20 genomas por generación y evoluciona por selección, cruce y mutación. No se mezclan entre dificultades.</p><p class="bot-lab-note"><b>Sin ventajas:</b> usan el mismo movimiento, daño, cadencia, munición, poderes y reglas del jugador. Solo perciben amenazas y poderes dentro de la pantalla. Hardcore empieza con una vida y no puede recuperarla.</p><p class="bot-lab-note"><b>Fin de cada partida:</b> derrota real o <b>10.000.000 puntos de g.score</b>. No hay límite de 180 segundos ni corte temporal. Si la pestaña se cierra o una simulación falla, se cuenta como incompleta, nunca como victoria o derrota.</p></div><div class="mbtns"><button id="botLabToggle" type="button">Pausar entrenamiento</button><button id="botLabClose" type="button">Cerrar</button></div></div>`;
+  document.body.appendChild(panel);
+  document.getElementById('botLabClose').onclick = botCloseLab;
+  document.getElementById('botLabToggle').onclick = botToggleTraining;
+  panel.addEventListener('pointerdown', e => { if (e.target === panel) botCloseLab(); });
+
+  const BASE_SHOW_START = showStart;
+  showStart = function () {
+    const result = BASE_SHOW_START.apply(this, arguments);
+    botInjectMenuButton(); botUpdateBadge(); return result;
+  };
+  const BASE_START_GAME = startGame;
+  startGame = function () {
+    const result = BASE_START_GAME.apply(this, arguments);
+    botUpdateBadge(); return result;
+  };
+  const BASE_EXIT_MENU = exitToMenu;
+  exitToMenu = function () {
+    const result = BASE_EXIT_MENU.apply(this, arguments);
+    botCloseLab(); botUpdateBadge(); return result;
+  };
+
+  botInjectMenuButton();
+  botUpdateBadge();
+  botSave();
+  setInterval(() => {
+    if (document.getElementById('botLab')?.style.display === 'flex') botRefreshLab();
+    botUpdateBadge();
+  }, 900);
+  botTimer = setTimeout(botTrainerLoop, 600);
+
+  window.SoapEvolution = {
+    getStatus() {
+      return BOT_DIFFS.map(def => {
+        const p = BOT_POOLS[def.key];
+        return { difficulty: def.label, generation: p.generation, candidate: p.index + 1,
+          population: BOT_POP_SIZE, completed: p.completed, wins: p.wins, defeats: p.defeats,
+          incomplete: p.incomplete, active: p.active, bestScore: p.bestEver ? p.bestEver.score : 0 };
+      });
+    },
+    open: botOpenLab,
+    setEnabled(v) { botEnabled = !!v; try { localStorage.setItem('soapEvolutionEnabled', botEnabled ? '1' : '0'); } catch (_) {} botSave(); },
+    // Solo para pruebas locales: avanza una partida de bot sin alterar la partida del usuario.
+    debugStep(key, count) {
+      const pool = BOT_POOLS[key]; if (!pool) throw new Error('Dificultad desconocida');
+      const n = Math.max(1, Math.min(2000, Math.floor(count || 1)));
+      for (let i = 0; i < n; i++) {
+        botRunStep(pool);
+        if (!pool.runtime && pool.index < BOT_POP_SIZE && !pool.active && i > 0) break;
+      }
+      return { generation: pool.generation, index: pool.index, active: pool.active,
+        score: pool.runtime?.g?.score || 0, time: pool.runtime?.g?.t || 0,
+        lives: pool.runtime?.g?.lives ?? null, wave: pool.runtime?.g?.wave || 1 };
+    }
+  };
 })();
 
 </script></body></html>
