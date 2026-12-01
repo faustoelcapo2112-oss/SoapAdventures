@@ -47,7 +47,7 @@ canvas{display:block;width:100%;height:100%}
 #pausemenu{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(138,31,67,.45);z-index:8;padding:12px;box-sizing:border-box}
 #pausemenu .gbox{max-height:100%}
 #pausemenu button{font:inherit;font-weight:bold;font-size:18px;background:#e8426d;color:#fff4f7;border:4px solid #8a1f43;border-radius:16px;padding:8px 14px;margin:5px 0;box-shadow:0 4px 0 #8a1f43;cursor:pointer;display:block;width:100%}
-#gameToast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:none;z-index:30;max-width:min(92vw,560px);box-sizing:border-box;padding:12px 18px;border:2px solid #d7a92c;border-radius:16px;background:linear-gradient(145deg,#fff8d8,#ffe6a6);color:#604514;font:800 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px #241a1a44;pointer-events:none}#cxBar{position:fixed;left:8px;right:8px;bottom:8px;z-index:20;background:#fff4f7f2;border:3px solid #c9405f;border-radius:16px;padding:8px;box-shadow:0 4px 12px #1d193b33}
+#gameToast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:none;z-index:30;max-width:min(92vw,560px);box-sizing:border-box;padding:12px 18px;border:2px solid #d7a92c;border-radius:16px;background:linear-gradient(145deg,#fff8d8,#ffe6a6);color:#604514;font:800 15px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 28px #241a1a44;pointer-events:auto;cursor:pointer;user-select:none}#cxBar{position:fixed;left:8px;right:8px;bottom:8px;z-index:20;background:#fff4f7f2;border:3px solid #c9405f;border-radius:16px;padding:8px;box-shadow:0 4px 12px #1d193b33}
 #cxBar button{font:inherit;font-weight:bold;background:#e8426d;color:#fff4f7;border:3px solid #8a1f43;border-radius:12px;padding:4px 10px;cursor:pointer;touch-action:manipulation}
 #ver{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:10px;font-size:14px;font-weight:bold;opacity:.7;pointer-events:none}
 .cards.lock button{opacity:.45;pointer-events:none}
@@ -1249,6 +1249,7 @@ var RESV=null,VIEW={k:1,ox:0,oy:0},mpos={x:-1,y:-1},BGIMG=null,BGURL='',DBG=fals
 // Debe existir antes de resize()/startGame(), que pueden programar el bucle durante la inicialización.
 var loopScheduled=false;
 let PERF_MODE=false;
+let perfLastDraw=0;
 var FX={on:false,gl:null,c:null,tex:null,tw:0,th:0,u:null,bad:false,lost:false,sup:null,listen:false,bgKey:-1,bg0:[1,1,1],bg1:[1,1,1]};
 var BGC={cv:null,src:null,w:0,h:0};
 var SETVIEW='main';
@@ -1260,7 +1261,7 @@ const MT=new Map();
 function mw(font,t){const k=font+'|'+t;let w=MT.get(k);if(w===undefined){ctx.font=font;w=ctx.measureText(t).width;if(MT.size>800)MT.clear();MT.set(k,w)}return w}
 function toL(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left-VIEW.ox)/VIEW.k+AOX(),y:(e.clientY-r.top-VIEW.oy)/VIEW.k+AOY()}}
 
-function resize(){const cw=cv.clientWidth,ch=cv.clientHeight;dpr=window.devicePixelRatio||1;if(PERF_MODE&&!ultraVisualMode()){dpr=Math.min(dpr*.7,1.25);const px=cw*ch*dpr*dpr;if(px>1.4e6)dpr=Math.max(.5,dpr*Math.sqrt(1.4e6/px))}cv.width=cw*dpr;cv.height=ch*dpr;W=RESV?RESV.w:cw;H=RESV?RESV.h:ch;VIEW.k=Math.min(cw/W,ch/H);VIEW.ox=(cw-W*VIEW.k)/2;VIEW.oy=(ch-H*VIEW.k)/2;ctx.setTransform(dpr*VIEW.k,0,0,dpr*VIEW.k,dpr*VIEW.ox,dpr*VIEW.oy);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';S=Math.min(W,H)/700+.35;fxLayout()}
+function resize(){const cw=cv.clientWidth,ch=cv.clientHeight;dpr=window.devicePixelRatio||1;if(PERF_MODE&&!ultraVisualMode()){dpr=Math.min(dpr*.55,.9);const px=cw*ch*dpr*dpr;if(px>8.5e5)dpr=Math.max(.4,dpr*Math.sqrt(8.5e5/px))}cv.width=cw*dpr;cv.height=ch*dpr;W=RESV?RESV.w:cw;H=RESV?RESV.h:ch;VIEW.k=Math.min(cw/W,ch/H);VIEW.ox=(cw-W*VIEW.k)/2;VIEW.oy=(ch-H*VIEW.k)/2;ctx.setTransform(dpr*VIEW.k,0,0,dpr*VIEW.k,dpr*VIEW.ox,dpr*VIEW.oy);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';S=Math.min(W,H)/700+.35;fxLayout()}
 addEventListener('resize',resize);resize();
 const COLORS={1:['#3fb5a6','#1a7468'],2:['#a9c43f','#5f7f1c'],3:['#f0852f','#b4501a'],4:['#e8426d','#9c1e44'],5:['#9b6bd6','#5b2f94']};
 function colorFor(hp){return COLORS[((Math.max(1,Math.floor(hp))-1)%5)+1]}
@@ -1297,7 +1298,8 @@ try{
 function unlockEbola(){EBOLA_UNLOCKED=true;try{localStorage.setItem('soapEbolaUnlocked','1')}catch(e){}}
 function unlockBlackPlague(){BLACK_PLAGUE_UNLOCKED=true;try{localStorage.setItem('soapBlackPlagueUnlocked','1')}catch(e){}}
 function unlockRabies(){RABIES_UNLOCKED=true;try{localStorage.setItem('soapRabiesUnlocked','1')}catch(e){}}
-function showGameToast(text){const el=document.getElementById('gameToast');if(!el)return;el.textContent=text;el.style.display='block';CUSTOM_TOAST_TIMER=7}
+function hideGameToast(){const el=document.getElementById('gameToast');if(el)el.style.display='none';CUSTOM_TOAST_TIMER=0}
+function showGameToast(text){const el=document.getElementById('gameToast');if(!el)return;el.textContent=text;el.style.display='block';el.onclick=hideGameToast;el.setAttribute('aria-label','Tocá para cerrar este aviso');CUSTOM_TOAST_TIMER=7}
 function checkCreativeMilestones(){
   if(g.creative&&g.score>=100000000&&!CUSTOM_HINT_SHOWN){CUSTOM_HINT_SHOWN=true;try{localStorage.setItem('soapCustomHintShown','1')}catch(e){}discoverCodeClue('custom');showGameToast('🏆 ¡100 millones de puntos en Creativo! Descubriste el código CUSTOM. Canjealo en Códigos para desbloquear la pestaña CUSTOM.');return}
   const specialBoss=!!(g.dengueMode||g.tuberculosisMode||g.malariaMode||g.influenzaMode||g.variolaMode||g.ebolaMode||g.blackPlagueMode||g.cancerMode||g.adminBossName);
@@ -1748,7 +1750,7 @@ let ADMIN_UNLOCKED=false,ADMIN_GOLDEN_SOAP=false,ADMIN_GOLD_STYLE='gold',UNLOCKE
   if(code==='NYANSOAP'){if(RAINBOW_SOAP_UNLOCKED)return 'already';RAINBOW_SOAP_UNLOCKED=true;saveCust();try{localStorage.setItem('soapRainbowSoap','1')}catch(e){}homeSoapSync();return true}if(code==='GUIONPOWER$!'){if(ADMIN_POWERS_UNLOCKED)return 'already';ADMIN_POWERS_UNLOCKED=true;try{localStorage.setItem('soapAdminPowers','1')}catch(e){}return true}if(code==='ALLCODE$!'){if(CODE_ARCHIVE_UNLOCKED)return 'already';CODE_ARCHIVE_UNLOCKED=true;try{localStorage.setItem('soapCodeArchive','1')}catch(e){}return true}if(code==='CUSTOM'){if(!CUSTOM_HINT_SHOWN)return false;if(CUSTOM_UNLOCKED)return 'already';CUSTOM_UNLOCKED=true;try{localStorage.setItem('soapCustomUnlocked','1')}catch(e){}return true}if(code==='RENACE$!'){if(!window.confirm('¿Reiniciar toda tu cuenta? Se borrará todo el progreso y la personalización guardada.'))return 'cancelled';try{localStorage.clear();sessionStorage.clear()}catch(e){}location.reload();return 'reset'}const key=POWER_CODES[code];if(!key)return false;unlockBossPower(key);return true}const ADMIN_GOLD_PALETTES={gold:['#f6c744','#986400','#fff0a0'],rose:['#e8b36a','#9b5a32','#ffe1ad'],champagne:['#efd99a','#a98440','#fff5d6']};
 function currentSoapPalette(){if(ADMIN_GOLDEN_SOAP)return ADMIN_GOLD_PALETTES[ADMIN_GOLD_STYLE]||ADMIN_GOLD_PALETTES.gold;return (CUST.col==='custom'?SOAPC.custom:SOAPC[CUST.col])||SOAPC.green}
 function saveAdminPrefs(){try{localStorage.setItem('soapAdminUnlocked',ADMIN_UNLOCKED?'1':'0');localStorage.setItem('soapAdminGold',ADMIN_GOLDEN_SOAP?'1':'0');localStorage.setItem('soapAdminGoldStyle',ADMIN_GOLD_STYLE)}catch(e){}}
-function reset(){g={adminDmg:!!(ADMIN_LOADOUT||{}).dmg,adminExplode:!!(ADMIN_LOADOUT||{}).explode,adminVirusPending:!!(ADMIN_LOADOUT||{}).virus,t:0,over:false,started:false,creative:false,customSession:false,customRules:[],customActionBudget:CUSTOM_COMMAND_BUDGET,customLastTap:null,customSuppressSpawnEvents:false,customEventDepth:0,score:0,lives:(window.D?D.lives:5),inv:0,viruses:[],bubbles:[],parts:[],spawn:1,boss:0,bossKills:0,bossWaveCount:0,bossPairSeq:0,nextBoss:(D&&D.bossInterval)||60,cool:0,ammo:((D&&D.ammoBase)||12),ammoMax:((D&&D.ammoBase)||12),ammoDelay:.5,ammoCharge:0,aim:-Math.PI/2,shake:0,id:0,powers:[],nextPow:5,fx:{dmg:0,fast:0,freeze:0,bomb:0,shield:0,shieldGold:0,haste:0,slow:0,double:0,tfreeze:0,dash:0,blind:0,contagion:0},gold:{dmg:0,rate:0,multi:0,badDmg:0,badRate:0},perk:{back:0,split:0,homing:0,hold:0,pierce:0,big:0,wave:0,heart:0,ally:0},rewards:0,bonusPicks:0,rot:-Math.PI/2,allies:[],mosquitoLarvae:[],mosquitoAllies:[],dengueBugs:[],mosquitoShotReady:false,mosquitoShotsReady:0,dengueDebuff:0,dengueBossSwarm:false,dengueMode:false,tuberculosisMode:false,malariaMode:false,influenzaMode:false,variolaMode:false,ebolaMode:false,blackPlagueMode:false,rabiesMode:false,sidaMode:false,covidMode:false,cancerMode:false,ecjMode:false,greenFluMode:false,ecjSplitDone:false,greenFluPhase:1,greenFluSpawnT:0,blackPlagueTimer:30,blackPlagueLastPct:0,bossCodeDrop:null,bossFightActive:false,bossFightStartedAt:0,bossPhaseToast:0,bossMaxTotal:0,bacterioSpawnWindow:0,influenzaDebuff:0,influenzaWaves:[],capsuleShield:false,capsuleInvuln:0,tuberculosisDefeated:0,pick:null,holding:false,hx:0,hy:0,got:{life:0,minus:0},rings:[],plus:[],xp:{bomb:0,storm:0,time:0,orbit:0,aura:0,pairshot:0,antiVirus:0,plagueBoost:0},xt:{time:20,aura:15},orb:[0,0,0,0,0],orbA:0,auras:[],bolts:[],chainB:60}}
+function reset(){hideGameToast();g={adminDmg:!!(ADMIN_LOADOUT||{}).dmg,adminExplode:!!(ADMIN_LOADOUT||{}).explode,adminVirusPending:!!(ADMIN_LOADOUT||{}).virus,t:0,over:false,started:false,creative:false,customSession:false,customRules:[],customActionBudget:CUSTOM_COMMAND_BUDGET,customLastTap:null,customSuppressSpawnEvents:false,customEventDepth:0,score:0,lives:(window.D?D.lives:5),inv:0,viruses:[],bubbles:[],parts:[],spawn:1,boss:0,bossKills:0,bossWaveCount:0,bossPairSeq:0,nextBoss:(D&&D.bossInterval)||60,cool:0,ammo:((D&&D.ammoBase)||12),ammoMax:((D&&D.ammoBase)||12),ammoDelay:.5,ammoCharge:0,aim:-Math.PI/2,shake:0,id:0,powers:[],nextPow:5,fx:{dmg:0,fast:0,freeze:0,bomb:0,shield:0,shieldGold:0,haste:0,slow:0,double:0,tfreeze:0,dash:0,blind:0,contagion:0},gold:{dmg:0,rate:0,multi:0,badDmg:0,badRate:0},perk:{back:0,split:0,homing:0,hold:0,pierce:0,big:0,wave:0,heart:0,ally:0},rewards:0,bonusPicks:0,rot:-Math.PI/2,allies:[],mosquitoLarvae:[],mosquitoAllies:[],dengueBugs:[],mosquitoShotReady:false,mosquitoShotsReady:0,dengueDebuff:0,dengueBossSwarm:false,dengueMode:false,tuberculosisMode:false,malariaMode:false,influenzaMode:false,variolaMode:false,ebolaMode:false,blackPlagueMode:false,rabiesMode:false,sidaMode:false,covidMode:false,cancerMode:false,ecjMode:false,greenFluMode:false,ecjSplitDone:false,greenFluPhase:1,greenFluSpawnT:0,blackPlagueTimer:30,blackPlagueLastPct:0,bossCodeDrop:null,bossFightActive:false,bossFightStartedAt:0,bossPhaseToast:0,bossMaxTotal:0,bacterioSpawnWindow:0,influenzaDebuff:0,influenzaWaves:[],capsuleShield:false,capsuleInvuln:0,tuberculosisDefeated:0,pick:null,holding:false,hx:0,hy:0,got:{life:0,minus:0},rings:[],plus:[],xp:{bomb:0,storm:0,time:0,orbit:0,aura:0,pairshot:0,antiVirus:0,plagueBoost:0},xt:{time:20,aura:15},orb:[0,0,0,0,0],orbA:0,auras:[],bolts:[],chainB:60}}
 reset();
 function startGame(){
   // Reinicia cualquier estado de error/pausa y fuerza el primer fotograma.
@@ -2451,7 +2453,9 @@ function homingTarget(b){
   if(g.dengueMode)for(const m of (g.dengueBugs||[]))if(m.stage==='mosquito')fallback(m);
   return near;
 }
+function particlesEnabled(){return CUST.particles!==false&&!PERF_MODE}
 function pop(x,y,col,n){
+  if(!particlesEnabled())return;
   n=Math.min(n,Math.max(0,320-g.parts.length));if(n<=0)return;
   if(CUST.perf)n=Math.ceil(n/2);
   const limit=CUST.perf?180:420,room=Math.max(0,limit-g.parts.length),count=Math.min(n,room),seed=x*12.9898+y*78.233+(g.t||0)*37.719;
@@ -3082,7 +3086,7 @@ function fxRender(){
     g2.render(cv,cv.width,cv.height,P);
   }catch(e){console.warn('Soap: error de render FX',e);FX.bad=true;fxOff()}
 }
-const CUST={shape:'pill',col:'pink',bg:0,hex:'#ff8fb0',txt:'SOAP',bshape:'circle',finish:'gloss',trail:'bubbles',rainbowSoap:false,malariaDashEnabled:true,acc:false,perf:false,vsync:true,sfx:true,sfxVolume:.9,music:true,musicVolume:.4,res:null,bgImage:null};
+const CUST={shape:'pill',col:'pink',bg:0,hex:'#ff8fb0',txt:'SOAP',bshape:'circle',finish:'gloss',trail:'bubbles',rainbowSoap:false,malariaDashEnabled:true,particles:true,acc:false,perf:false,vsync:true,sfx:true,sfxVolume:.9,music:true,musicVolume:.4,res:null,bgImage:null};
 
 let SFX_CTX=null,SFX_LAST={},SFX_BUS=null,MUSIC_BUS=null,MUSIC_TIMER=null,MUSIC_STEP=0,MUSIC_THEME='menu',MUSIC_TRACK=null,MUSIC_MOTIF=null,MUSIC_NEXT_MS=250,MUSIC_STARTING=false;
 function ensureAudioGraph(){
@@ -3322,7 +3326,7 @@ if(!Number.isFinite(+CUST.sfxVolume))CUST.sfxVolume=.9;if(!Number.isFinite(+CUST
 if(CUST.bgImage){BGURL=CUST.bgImage;const savedBg=new Image();savedBg.onload=()=>{BGIMG=savedBg};savedBg.onerror=()=>{BGIMG=null;BGURL='';CUST.bgImage=null;saveCust()};savedBg.src=BGURL}
 if(!BGS[CUST.bg])CUST.bg=0;if(!SOAPC[CUST.col])CUST.col='pink';if(!UNLOCKED_SHAPES.includes(CUST.shape)||!SHAPES.some(s=>s[0]==CUST.shape))CUST.shape='pill';if(!UNLOCKED_BUBBLE_SHAPES.includes(CUST.bshape))CUST.bshape='circle';if(!UNLOCKED_FINISHES.includes(CUST.finish))CUST.finish='gloss';if(!UNLOCKED_TRAILS.includes(CUST.trail))CUST.trail='none';shNormalize();
 PERF_MODE=!!CUST.perf;document.documentElement.classList.toggle('perf',PERF_MODE);resize();
-function syncPerformanceMode(){PERF_MODE=!!CUST.perf;document.documentElement.classList.toggle('perf',PERF_MODE);if(!PERF_MODE)BGC.cv=null;resize();if(FX.on)fxRender()}
+function syncPerformanceMode(){PERF_MODE=!!CUST.perf;perfLastDraw=0;document.documentElement.classList.toggle('perf',PERF_MODE);if(PERF_MODE&&g&&g.parts)g.parts.length=0;if(!PERF_MODE)BGC.cv=null;resize();if(FX.on)fxRender()}
 SOAPC.custom=palFromHex(CUST.hex);BCOL.custom=bcolFromHex(CUST.hex);RESV=CUST.res||null;if(RESV)resize();applyBg();
 function hx2rgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
 function rgb2hx(r,g2,b){return '#'+[r,g2,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('')}
@@ -4141,7 +4145,7 @@ const ftEnd=e=>{if(FT&&e.pointerId===FT.id){if(!FT.moved&&performance.now()-FT.t
 cv.addEventListener('pointerup',ftEnd);cv.addEventListener('pointercancel',ftEnd);
 document.getElementById('pResume').onclick=()=>togglePause();
 document.getElementById('pSet').onclick=()=>{document.getElementById('pausemenu').style.display='none';openSettings()};
-document.getElementById('pExit').onclick=()=>{if(g)g.paused=false;document.getElementById('pausemenu').style.display='none';exitToMenu()};
+document.getElementById('pExit').onclick=()=>{if(!confirm('¿Salir al menú? La partida actual terminará y no se podrá reanudar.'))return;if(g)g.paused=false;document.getElementById('pausemenu').style.display='none';exitToMenu()};
 function stealPool(){
   // Un candidato por cada power bueno activo: el sorteo posterior es uniforme, sin prioridades.
   const a=[];for(const k of ['dmg','fast','double','bomb','shield','freeze'])if(g.fx[k]>0)a.push(()=>{g.fx[k]=0});
@@ -4274,8 +4278,7 @@ function update(dt){if(g&&g.adminVirusPending&&g.started){g.adminVirusPending=fa
   for(let i=0;i<g.viruses.length;i++){const v=g.viruses[i];if(!v.dead)g.viruses[keptViruses++]=v}
   g.viruses.length=keptViruses;
   let keptParts=0;
-  for(let i=0;i<g.parts.length;i++){const p=g.parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;if(p.l>0)g.parts[keptParts++]=p}
-  g.parts.length=keptParts;
+  if(particlesEnabled()){for(let i=0;i<g.parts.length;i++){const p=g.parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt;if(p.l>0)g.parts[keptParts++]=p}g.parts.length=keptParts}else g.parts.length=0;
   let keptPlus=0;
   for(let i=0;i<g.plus.length;i++){const p=g.plus[i];p.l-=dt;p.y-=30*dt;if(p.l>0)g.plus[keptPlus++]=p}
   g.plus.length=keptPlus;
@@ -4643,7 +4646,7 @@ function difHpMult(){return Math.min(2.5,1+.035*(difLevel()-1))}
 function difFreq(){return Math.min(1.3,1+.01*(difLevel()-1))}
 function audioProfile(){const s=CUST.sh;if(!s||!s.on||!s.v)return 'base';if((s.v.real||0)>=3)return 'real';if((s.v.crt||0)>0||(s.v.pix||0)>0||(s.v.chr||0)>0)return 'arcade';return 'base'}
 function drawSpeedTrail(){
-  if(!g||!g.started||!g.adv||g.over)return;
+  if(!particlesEnabled()||!g||!g.started||!g.adv||g.over)return;
   const fast=(g.fx.fast>0||g.fx.haste>0);
   if(g._tx!=null&&fast){
     const dx=PX-g._tx,dy=PY-g._ty,d=Math.hypot(dx,dy);
@@ -5010,7 +5013,7 @@ function draw(){
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.filter='none';ctx.shadowBlur=0;
   ctx.clearRect(0,0,W,H);if(BGIMG&&BGIMG.naturalWidth)drawBg();ctx.save();
   if(g.shake>0)ctx.translate((Math.random()-.5)*8,(Math.random()-.5)*8);ctx.translate(-AOX(),-AOY());if(g.adv){drawWorldGrid();if(FRZ)drawMapFrost()}
-  if(realismLevel()>0){drawRealismLighting();drawRealismShadows()}
+  if(!PERF_MODE&&realismLevel()>0){drawRealismLighting();drawRealismShadows()}
   for(let i=0;i<g.viruses.length;i++){const v=g.viruses[i];if(!v.boss&&visibleWorld(v.x,v.y,v.r*1.5)){drawVirus(v);if(FRZ)drawIceShell(v)}}
   for(let i=0;i<g.viruses.length;i++){const v=g.viruses[i];if(v.boss&&visibleWorld(v.x,v.y,v.r*1.5)){drawVirus(v);if(FRZ)drawIceShell(v)}}
   ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
@@ -5029,7 +5032,7 @@ function draw(){
   }
   if(g.fx.shield>0){const pulse=1+.05*Math.sin(g.t*6),hit=Math.max(0,g.shieldHitT||0);g.shieldHitT=Math.max(0,hit-.05);ctx.fillStyle='rgba(120,160,255,'+(.16+hit*.4).toFixed(3)+')';ctx.strokeStyle='rgba(84,112,232,.9)';ctx.lineWidth=5*S;ctx.beginPath();ctx.arc(CWX(),CWY(),56*S*pulse,0,6.28);ctx.fill();ctx.stroke();ctx.setLineDash([6*S,5*S]);ctx.lineDashOffset=-g.t*40*S;ctx.strokeStyle='rgba(235,242,255,.95)';ctx.lineWidth=2*S;ctx.beginPath();ctx.arc(CWX(),CWY(),61*S*pulse,0,6.28);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0}
   drawX();drawPowers();
-  for(const p of g.parts){if(!visibleWorld(p.x,p.y,p.r))continue;ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillStyle=p.c;if(PERF_MODE)ctx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);else{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill()}}
+  if(particlesEnabled())for(const p of g.parts){if(!visibleWorld(p.x,p.y,p.r))continue;ctx.globalAlpha=Math.min(1,p.l*2);ctx.fillStyle=p.c;if(PERF_MODE)ctx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2);else{ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill()}}
   for(const r of g.rings){if(!visibleWorld(r.x,r.y,r.R))continue;const lifeMax=r.maxL||(r.maxL=Math.max(.4,r.l)),progress=Math.max(0,Math.min(1,1-r.l/lifeMax)),k=progress;ctx.globalAlpha=Math.max(0,Math.min(1,r.l/lifeMax));ctx.strokeStyle='#ffa53a';ctx.lineWidth=7*S;ctx.beginPath();ctx.arc(r.x,r.y,Math.max(0,r.R*k),0,6.28);ctx.stroke();ctx.fillStyle='rgba(255,200,90,.25)';ctx.fill()}
   for(const w of (g.influenzaWaves||[])){if(!visibleWorld(w.x,w.y,w.r+10*S))continue;ctx.globalAlpha=Math.max(0,w.life/w.maxLife)*.72;ctx.strokeStyle=w.color||'#f18bc7';ctx.lineWidth=9*S;ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,6.28);ctx.stroke();ctx.strokeStyle=w.color||'rgba(255,205,235,.8)';ctx.lineWidth=2*S;ctx.beginPath();ctx.arc(w.x,w.y,Math.max(0,w.r-13*S),0,6.28);ctx.stroke()}
   ctx.globalAlpha=1;
@@ -5160,8 +5163,10 @@ function renderSettings(){
     (bossPowerUnlocked('malariaStartDash')?swRow('malariaDash','🫁 Dash al empezar',!!(CUST.malariaDashEnabled!==false)):'')+
     '<button data-s="audio">🔊 Sonido</button>'+
     swRow('perf','📊 Modo Rendimiento',!!(CUST.perf))+
+    swRow('particles','✨ Partículas',CUST.particles!==false&&!PERF_MODE)+
     swRow('vsync','🖥️ Sincronización vertical (VSync)',!!(CUST.vsync))+
     (fsStandalone()?'':swRow('fs','⛶ Pantalla completa',!!(fsOn())))+
+    '<button data-s="visualreset">↩️ Restablecer ajustes visuales</button>'+
     '<div class="swrow shader-row"><button type="button" data-s="shader-open" class="shader-label">✨ Shaders'+(window.SoapCoreFailed?' (no disponible en este navegador)':'')+'</button><button type="button" data-sh="1" role="switch" aria-checked="'+(CUST.sh.on?'true':'false')+'" class="shader-switch"><span class="pill'+(CUST.sh.on?' on':'')+'"><i></i></span></button></div>'+
     swRow('acc','👁️ Alto contraste / contornos',!!(CUST.acc))+
     '<button data-s="diag">🩺 Diagnóstico del juego</button>'+
@@ -5243,7 +5248,9 @@ document.getElementById('setbody').onclick=e=>{const b=e.target.closest('button'
     else if(s=='keys'){KTAB='kb';renderKeys()}
     else if(s=='fs'){toggleFullscreen()}
     else if(s=='shader-open'){renderShaders()}
+    else if(s=='visualreset'){if(confirm('¿Restablecer Shaders, partículas, resolución y Modo Rendimiento? Tus logros y progreso no se borrarán.')){CUST.perf=false;CUST.particles=true;CUST.vsync=true;CUST.res=null;CUST.sh={on:false,v:Object.fromEntries(SH_FX.map(([k])=>[k,0]))};syncPerformanceMode();saveCust();renderSettings()}}
     else if(s=='perf'){CUST.perf=!CUST.perf;syncPerformanceMode();saveCust();renderSettings()}
+    else if(s=='particles'){CUST.particles=CUST.particles===false; if(!CUST.particles&&g&&g.parts)g.parts.length=0;saveCust();if(SETVIEW==='shaders')renderShaders();else renderSettings()}
     else if(s=='vsync'){CUST.vsync=CUST.vsync===false;saveCust();renderSettings()}
     else if(s=='sfx'){CUST.sfx=CUST.sfx===false;saveCust();applyAudioLevels();renderAudioSettings();if(CUST.sfx)sfxPlay('pickup')}
     else if(s=='music'){CUST.music=CUST.music===false;saveCust();if(CUST.music){if(MUSIC_BUS)applyAudioLevels();musicStart()}else musicStop();renderAudioSettings()}
@@ -5269,7 +5276,7 @@ function renderShaders(){
   SETVIEW='shaders';const sh=CUST.sh;
   let h='<p style="font-size:14px">Los shaders se aplican a toda la imagen de juego: jabón, virus y jefes, powers, escudos, explosiones, burbujas, estelas, partículas y escenarios. Ultrarrealista prioriza materiales naturales, sombras de contacto e iluminación dinámica moderada; evita halos, saturación y contornos gruesos. Alto contraste conserva los contornos. Puede consumir más GPU.</p>';
   if(!shSupported())h+='<p style="font-size:14px"><b>⚠️ Este navegador o dispositivo no admite WebGL, así que los shaders no se pueden usar.</b></p>';
-  h+='<button data-sh="1">✨ Shaders: '+(sh.on?'SÍ':'NO')+'</button>';
+  h+=swRow('particles','✨ Partículas',CUST.particles!==false&&!PERF_MODE);
   const cur=SH_PRESETS.findIndex(([n,p])=>SH_FX.every(([k])=>(p[k]||0)===sh.v[k]));
   h+='<h3>Presets</h3><div class="cbs">'+SH_PRESETS.map(([n],i)=>'<button data-shp="'+i+'"'+(i===cur?' class="on"':'')+'>'+n+'</button>').join('')+'</div>';
   h+='<h3>Efectos (tocá para cambiar el nivel)</h3>'+SH_FX.map(([k,n])=>'<button data-shf="'+k+'">'+n+': '+SH_LV[sh.v[k]]+'</button>').join('');
@@ -5359,8 +5366,8 @@ function loop(now){
     const dt=Math.min(.05,elapsed/1000);last=now;
     pollPad();padFire();
     const active=!!(g&&g.started&&!g.over&&!g.pick&&!g.cmenu&&!RUNTIME_FAILURE);
-    if(active&&!g.paused){update(dt);if(g.started&&!g.over&&!RUNTIME_FAILURE)draw();fpsN++}
-    else if(g&&g.started&&!g.over&&!g.cmenu&&!g.pick&&!RUNTIME_FAILURE){draw()}
+    if(active&&!g.paused){update(dt);if(g.started&&!g.over&&!RUNTIME_FAILURE&&(!PERF_MODE||now-perfLastDraw>=33)){draw();perfLastDraw=now}fpsN++}
+    else if(g&&g.started&&!g.over&&!g.cmenu&&!g.pick&&!RUNTIME_FAILURE&&(!PERF_MODE||now-perfLastDraw>=33)){draw();perfLastDraw=now}
     /* El dibujo se mantiene aun cuando la partida está pausada. */
     if(now-fpsStart>=500){fpsV=Math.round(fpsN*1000/(now-fpsStart));fpsN=0;fpsStart=now;if(DBG)dbgUpd()}
   }catch(err){showRuntimeFailure(err)}
@@ -5382,9 +5389,9 @@ scheduleLoop();
   const load = () => {
     try {
       const o = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (o && typeof o === 'object') return { done: o.done || {}, stats: Object.assign({ renames: 0, games: 0, bosses: 0, playSec: 0, bestScore: 0, lastName: null }, o.stats || {}) };
+      if (o && typeof o === 'object') return { done: o.done || {}, stats: Object.assign({ renames: 0, games: 0, bosses: 0, bossSectionKills: 0, playSec: 0, bestScore: 0, lastName: null }, o.stats || {}) };
     } catch (_) { /* datos corruptos: se reinician */ }
-    return { done: {}, stats: { renames: 0, games: 0, bosses: 0, playSec: 0, bestScore: 0, lastName: null } };
+    return { done: {}, stats: { renames: 0, games: 0, bosses: 0, bossSectionKills: 0, playSec: 0, bestScore: 0, lastName: null } };
   };
   const state = load();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { /* sin almacenamiento */ } };
@@ -5406,6 +5413,31 @@ scheduleLoop();
     { id: 'regular', tier: 'bronze', name: 'Habitual', desc: 'Jugá 10 partidas.', goal: 10, val: () => state.stats.games },
     { id: 'cinema', tier: 'special', name: 'Director de fotografía', desc: 'Activá los shaders en nivel de realismo Muy alto o más.', goal: 1, val: (c) => (c.realism >= 4 ? 1 : 0) },
     { id: 'bathrat', tier: 'silver', name: 'Rata de baño', desc: 'Acumulá una hora de juego.', goal: 3600, val: () => state.stats.playSec, unit: 's' },
+    { id: 'clean5', tier: 'platinum', name: 'Océano de espuma', desc: 'Llegá a 20.000.000 de puntos en una partida.', goal: 20000000, val: c => c.score },
+    { id: 'survive20', tier: 'gold', name: 'Turno interminable', desc: 'Sobreviví 20 minutos en una partida.', goal: 1200, val: c => c.time, unit: 's' },
+    { id: 'survive30', tier: 'platinum', name: 'La espuma es eterna', desc: 'Sobreviví 30 minutos en una partida.', goal: 1800, val: c => c.time, unit: 's' },
+    { id: 'boss3', tier: 'silver', name: 'Coleccionista de trofeos', desc: 'Derrotá a 3 jefes en total.', goal: 3, val: () => state.stats.bosses },
+    { id: 'boss5', tier: 'gold', name: 'No eran tan terribles', desc: 'Derrotá a 5 jefes en total.', goal: 5, val: () => state.stats.bosses },
+    { id: 'boss25', tier: 'platinum', name: 'Pesadilla de los jefes', desc: 'Derrotá a 25 jefes en total.', goal: 25, val: () => state.stats.bosses },
+    { id: 'regular25', tier: 'silver', name: 'Ya sos de la casa', desc: 'Jugá 25 partidas.', goal: 25, val: () => state.stats.games },
+    { id: 'regular50', tier: 'gold', name: 'Adicto a las burbujas', desc: 'Jugá 50 partidas.', goal: 50, val: () => state.stats.games },
+    { id: 'regular100', tier: 'platinum', name: 'Parte del mobiliario', desc: 'Jugá 100 partidas.', goal: 100, val: () => state.stats.games },
+    { id: 'bathrat5', tier: 'gold', name: 'Humedad permanente', desc: 'Acumulá 5 horas de juego.', goal: 18000, val: () => state.stats.playSec, unit: 's' },
+    { id: 'ironheart5', tier: 'gold', name: 'Imperturbable', desc: 'Pasá 5 minutos sin perder vidas.', goal: 300, val: c => c.cleanTime, unit: 's' },
+    { id: 'ally1', tier: 'bronze', name: 'No estoy solo', desc: 'Tené un jabón aliado durante una partida.', goal: 1, val: c => c.allies },
+    { id: 'ally2', tier: 'silver', name: 'Pequeño escuadrón', desc: 'Tené dos jabones aliados a la vez.', goal: 2, val: c => c.allies },
+    { id: 'perk8', tier: 'gold', name: 'Mejorado hasta el límite', desc: 'Acumulá 8 niveles de mejoras permanentes en una partida.', goal: 8, val: c => c.perks },
+    { id: 'gold5', tier: 'gold', name: 'Brillo acumulado', desc: 'Acumulá 5 niveles de modificadores dorados en una partida.', goal: 5, val: c => c.gold },
+    { id: 'secret_mint_player', tier: 'special', secret: true, name: 'Frecuencia menta', desc: 'Hay tonos que parecen imposibles… hasta que aparecen.', goal: 1, val: c => c.mintPlayer },
+    { id: 'secret_mint_ally', tier: 'special', secret: true, name: 'Un aliado muy particular', desc: 'A veces, el compañero ideal se reconoce por su color.', goal: 1, val: c => c.mintAlly },
+    { id: 'secret_four', tier: 'special', secret: true, name: 'La cuarta presencia', desc: 'No siempre hace falta estar en el centro de la escena.', goal: 1, val: c => c.allies >= 3 ? 1 : 0 },
+    { id: 'secret_long', tier: 'special', secret: true, name: 'El tiempo se hizo espuma', desc: 'Una partida puede durar mucho más de lo que parece.', goal: 1, val: c => c.time >= 2400 ? 1 : 0 },
+    { id: 'boss_section_1', tier: 'bronze', name: 'Cazador de BOSSES', desc: 'Derrotá a tu primer BOSS especial.', goal: 1, val: () => state.stats.bossSectionKills },
+    { id: 'boss_section_5', tier: 'silver', name: 'Cadena rota', desc: 'Derrotá a 5 BOSSES especiales.', goal: 5, val: () => state.stats.bossSectionKills },
+    { id: 'boss_section_10', tier: 'gold', name: 'Especialista en BOSSES', desc: 'Derrotá a 10 BOSSES especiales.', goal: 10, val: () => state.stats.bossSectionKills },
+    { id: 'boss_section_13', tier: 'platinum', name: 'Fin de la cadena', desc: 'Derrotá a los 13 BOSSES especiales.', goal: 13, val: () => state.stats.bossSectionKills },
+    ...[['dengue','Dengue'],['tuberculosis','Tuberculosis'],['malaria','Malaria'],['influenza','Gripe Española'],['variola','Viruela'],['ebola','Ébola'],['blackPlague','Peste Negra'],['rabies','Rabia'],['sida','SIDA'],['covid','COVID-19'],['cancer','Cáncer'],['ecj','ECJ'],['greenFlu','Gripe Verde']].map(([id,n]) => ({ id:'bosswin_'+id, tier:'special', name:'Expediente: '+n, desc:'Derrotá al BOSS '+n+'.', goal:1, val:()=>{try{return JSON.parse(localStorage.getItem('soapBossProgressV1')||'[]').includes(({dengue:0,tuberculosis:1,malaria:2,influenza:3,variola:4,ebola:5,blackPlague:6,rabies:7,sida:8,covid:9,cancer:10,ecj:11,greenFlu:12})[id])?1:0}catch(_){return 0}} })),
+    { id: 'all_complete', tier: 'platinum', name: 'Colección perfecta', desc: 'Desbloqueá absolutamente todos los demás logros, incluidos los que se agreguen en futuras actualizaciones.', goal: 1, val: () => LIST.filter(a => a.id !== 'all_complete' && !!state.done[a.id]).length >= LIST.length - 1 ? 1 : 0 },
   ];
 
   const TIER = {
@@ -5435,29 +5467,46 @@ scheduleLoop();
     const a = queue.shift();
     const el = document.createElement('div');
     el.className = 'ach-toast tier-' + a.tier;
-    el.innerHTML = '<div class="ach-medal">' + medal(a.tier, false, 46) + '</div><div class="ach-text"><small>Logro desbloqueado</small><b>' + a.name + '</b><span>' + a.desc + '</span></div>';
+    el.innerHTML = '<div class="ach-medal">' + medal(a.tier, false, 46) + '</div><div class="ach-text"><small>Logro desbloqueado</small><b>' + a.name + '</b><span>' + (a.unlockReason || a.desc) + '</span></div>';
     host.appendChild(el);
     try { window.SoapAudio && window.SoapAudio.achievement(a.tier); } catch (_) { /* audio opcional */ }
     try { window.SOAP_DEVICE && window.SOAP_DEVICE.haptic([20, 40, 20]); } catch (_) { /* haptica opcional */ }
     setTimeout(() => { el.classList.add('out'); setTimeout(() => { el.remove(); showing = false; pump(); }, 450); }, 4200);
   };
+  const secretUnlockReason = (a) => {
+    const reasons = {
+      secret_mint_player: 'Lo desbloqueaste porque tu jabón tuvo exactamente el color #3fcd97.',
+      secret_mint_ally: 'Lo desbloqueaste porque conseguiste un jabón aliado del tono verde más cercano disponible: #6fd68a.',
+      secret_four: 'Lo desbloqueaste porque llegaste a tener tres jabones aliados al mismo tiempo.',
+      secret_long: 'Lo desbloqueaste porque mantuviste una partida durante 40 minutos.'
+    };
+    return a.secret ? (reasons[a.id] || 'Lo desbloqueaste al cumplir una condición secreta.') : '';
+  };
   const unlock = (a) => {
     if (state.done[a.id]) return;
     state.done[a.id] = Date.now();
     save();
-    queue.push(a);
+    queue.push(Object.assign({}, a, { unlockReason: secretUnlockReason(a) }));
     pump();
   };
 
   let lastG = null;
   let run = null;
+  const officialBossFight = G => !G.creative && !G.adminDmg && !!(G.dengueMode||G.tuberculosisMode||G.malariaMode||G.influenzaMode||G.variolaMode||G.ebolaMode||G.blackPlagueMode||G.rabiesMode||G.sidaMode||G.covidMode||G.cancerMode||G.ecjMode||G.greenFluMode);
   const tick = () => {
     let G;
     try { G = g; } catch (_) { return; }
     if (!G) return;
     if (G !== lastG) { lastG = G; run = { counted: false, startLives: null, cleanTime: 0, boss0: G.bossKills || 0 }; }
+    const kills = (G.bossKills || 0) - run.boss0;
+    if (kills > 0) {
+      if (officialBossFight(G)) state.stats.bossSectionKills += kills;
+      if (!G.creative && !G.adminDmg) state.stats.bosses += kills;
+      run.boss0 = G.bossKills || 0;
+      save();
+    }
     const active = G.started && !G.over;
-    if (!active) { return; }
+    if (!active) { for (const a of LIST) if (!state.done[a.id] && a.val({score:0,allies:0,time:0,cleanTime:0,realism:0,perks:0,gold:0,mintPlayer:0,mintAlly:0}) >= a.goal) unlock(a); return; }
     if (!run.counted) { run.counted = true; state.stats.games++; }
     const official = !G.creative && !G.adminDmg;
     if (!G.paused && !G.pick && !G.cmenu) {
@@ -5465,11 +5514,13 @@ scheduleLoop();
       if (run.startLives === null && G.t > .5) run.startLives = G.lives;
       if (run.startLives !== null) { if (G.lives < run.startLives) { run.startLives = G.lives; run.cleanTime = 0; } else run.cleanTime += .4; }
     }
-    const kills = (G.bossKills || 0) - run.boss0;
-    if (kills > 0 && official) { state.stats.bosses += kills; run.boss0 = G.bossKills || 0; }
-    else if (kills > 0) run.boss0 = G.bossKills || 0;
     const sh = (() => { try { return CUST.sh && CUST.sh.on ? (CUST.sh.v.real || 0) : 0; } catch (_) { return 0; } })();
-    const ctxv = { score: official ? G.score || 0 : 0, allies: official ? (G.allies ? G.allies.length : 0) : 0, time: official ? G.t || 0 : 0, cleanTime: official ? run.cleanTime : 0, realism: sh };
+    const perkTotal = G.perk ? Object.values(G.perk).reduce((n,v)=>n+(Number(v)||0),0) : 0;
+    const goldTotal = G.gold ? Object.values(G.gold).reduce((n,v)=>n+(Number(v)||0),0) : 0;
+    const hex = (()=>{try{return String(CUST.hex||'').toLowerCase()}catch(_){return ''}})();
+    const playerMint = (()=>{try{return CUST.col==='custom' && hex==='#3fcd97'}catch(_){return false}})();
+    const allyMint = (()=>{try{return !!(G.allies||[]).some(a=>a.col==='green' && SOAPC.green && String(SOAPC.green[0]).toLowerCase()==='#6fd68a')}catch(_){return false}})();
+    const ctxv = { score: official ? G.score || 0 : 0, allies: official ? (G.allies ? G.allies.length : 0) : 0, time: official ? G.t || 0 : 0, cleanTime: official ? run.cleanTime : 0, realism: sh, perks: official ? perkTotal : 0, gold: official ? goldTotal : 0, mintPlayer: official && playerMint ? 1 : 0, mintAlly: official && allyMint ? 1 : 0 };
     if (official && ctxv.score > state.stats.bestScore) state.stats.bestScore = ctxv.score;
     for (const a of LIST) if (!state.done[a.id] && a.val(ctxv) >= a.goal) unlock(a);
   };
@@ -5496,10 +5547,10 @@ scheduleLoop();
       const done = !!state.done[a.id];
       const v = a.id.startsWith('clean') ? state.stats.bestScore : a.id === 'survive5' || a.id === 'survive10' ? (state.stats.bestTime || 0) : a.val(live);
       const pct = done ? 100 : Math.max(0, Math.min(100, (v / a.goal) * 100));
-      return '<li class="ach-row' + (done ? ' done' : '') + ' tier-' + a.tier + '"><div class="ach-medal">' + medal(a.tier, !done) + '</div>' +
+      const secretLocked = !!a.secret && !done;
+      return '<li class="ach-row' + (done ? ' done' : '') + ' tier-' + a.tier + (secretLocked ? ' ach-secret' : '') + '"><div class="ach-medal">' + medal(a.tier, !done) + '</div>' +
         '<div class="ach-info"><b>' + a.name + '</b><span>' + a.desc + '</span>' +
-        '<div class="ach-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i style="width:' + pct + '%"></i></div>' +
-        '<small>' + (done ? 'Completado' : progressText(a, v)) + '</small></div></li>';
+        (secretLocked ? '<small class="ach-secret-hint">Logro secreto · Pista</small>' : '<div class="ach-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i style="width:' + pct + '%"></i></div><small>' + (done ? 'Completado' : progressText(a, v)) + '</small>') + '</div></li>';
     }).join('');
     box.innerHTML = '<h1>Logros</h1><div class="ach-summary"><b>' + got + '</b> de ' + total + ' desbloqueados<div class="ach-bar big"><i style="width:' + (got / total * 100) + '%"></i></div></div>' +
       '<ul class="ach-list">' + rows + '</ul><div class="mbtns"><button id="achBack">Volver</button></div>';
