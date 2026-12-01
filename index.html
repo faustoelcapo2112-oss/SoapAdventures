@@ -2758,7 +2758,14 @@ function personalityMove(v,dpl,mx,my,dt=1/60){
   return [mx,my];
 }
 function virusSlowFactor(v){return v.boss?1:Math.max(.55,1-.05*(v.hitStacks||0))}
-function hurt(v,dm){if(v.dead)return;if(g.adminDmg&&!v.boss)dm=Math.max(dm,(v.max||1)*10+1);if(v.boss&&v.btype==='variola'&&g.variolaMode){variolaHit(v,dm);return}const before=v.hp;v.hp-=dm*(v.btype=='tank'?.5:1);v.flash=.1;const dealt=Math.max(0,before-v.hp);if(dealt>0&&!v.boss){v.hitStacks=Math.min(8,(v.hitStacks||0)+(v.btype=='tank'?.5:1));v.lastHitT=g.t}if(dealt>0&&g.fx.contagion>0){customRunEvent('damage',v.boss?'boss':'virus',v,dealt);spreadContagionDamage(v,dealt)}if(v.hp<=0){v.dead=true;g.score+=v.boss?100*(g.bossKills+1):v.max*10;pop(v.x,v.y,colorFor(v.max)[0],v.boss?60:18);if(v.boss||v.miniCovid)registerBossDefeat(v);}}
+function wakeBossOnDamage(v){
+  if(!v||!v.boss||v.bossSupport||g.bossFightActive)return false;
+  g.bossFightActive=true;g.bossFightStartedAt=g.t;
+  for(const main of g.viruses)if(main.boss&&!main.bossSupport){main.bossAwake=true;main.bossChaseTriggered=true}
+  showGameToast('⚠️ ¡El BOSS despertó!');pop(v.x,v.y,'#fff2a8',18);
+  return true;
+}
+function hurt(v,dm){if(v.dead)return;if(g.adminDmg&&!v.boss)dm=Math.max(dm,(v.max||1)*10+1);if(v.boss&&v.btype==='variola'&&g.variolaMode){variolaHit(v,dm);return}const before=v.hp;v.hp-=dm*(v.btype=='tank'?.5:1);v.flash=.1;const dealt=Math.max(0,before-v.hp);if(dealt>0&&v.boss)wakeBossOnDamage(v);if(dealt>0&&!v.boss){v.hitStacks=Math.min(8,(v.hitStacks||0)+(v.btype=='tank'?.5:1));v.lastHitT=g.t}if(dealt>0&&g.fx.contagion>0){customRunEvent('damage',v.boss?'boss':'virus',v,dealt);spreadContagionDamage(v,dealt)}if(v.hp<=0){v.dead=true;g.score+=v.boss?100*(g.bossKills+1):v.max*10;pop(v.x,v.y,colorFor(v.max)[0],v.boss?60:18);if(v.boss||v.miniCovid)registerBossDefeat(v);}}
 addEventListener('pointerup',()=>{g.holding=false});addEventListener('pointercancel',()=>{g.holding=false});
 cv.addEventListener('pointermove',e=>{if(g.holding){const r=cv.getBoundingClientRect();g.hx=toL(e).x;g.hy=toL(e).y}});
 const PERKS={
@@ -3878,7 +3885,7 @@ function variolaBossAI(v,dt){
 }
 function variolaHit(v,damage){
   if((v.variolaCapsuleHp||0)>0){
-    const before=v.variolaCapsuleHp;v.variolaCapsuleHp=Math.max(0,before-Math.max(0,damage));v.variolaCapsuleFlash=.18;
+    const before=v.variolaCapsuleHp;v.variolaCapsuleHp=Math.max(0,before-Math.max(0,damage));v.variolaCapsuleFlash=.18;if(before>v.variolaCapsuleHp)wakeBossOnDamage(v);
     if(v.variolaCapsuleHp<=0){v.variolaExposed=true;showGameToast('🫧 ¡La cápsula de Viruela se rompió! Ahora podés dañarla directamente.');pop(v.x,v.y,'#f6d2f2',28);g.rings.push({x:v.x,y:v.y,l:.35,R:v.r*1.7})}
     else pop(v.x+(Math.random()-.5)*v.r,v.y+(Math.random()-.5)*v.r,'#f8e6ff',4);
     return;
@@ -4261,7 +4268,7 @@ function update(dt){if(g&&g.adminVirusPending&&g.started){g.adminVirusPending=fa
     if(v.kx){v.kx*=.9;v.ky*=.9}
     for(const b of g.bubbles){
       if(b.dead||v.dead)continue;
-      if((v.boss&&v.btype==='ebola'&&g.ebolaMode?ebolaHitTest(v,b):((b.x-v.x)*(b.x-v.x)+(b.y-v.y)*(b.y-v.y))<(v.r+b.r)*(v.r+b.r))&&!(b.hits&&b.hits.includes(v))){if(b.pierce>0){b.pierce--;(b.hits=b.hits||[]).push(v)}else b.dead=true;if(b.bomb)blast(b.x,b.y,b.d+1+Math.max(0,(b.xb||1)-1),v,b.xb);if(v.boss&&!v.bossSupport&&!g.bossFightActive){g.bossFightActive=true;g.bossFightStartedAt=g.t;for(const main of g.viruses)if(main.boss&&!main.bossSupport){main.bossAwake=true;main.bossChaseTriggered=true}showGameToast('⚠️ ¡El BOSS despertó!');pop(v.x,v.y,'#fff2a8',18)}const hpBeforeHit=v.hp;if(v.type=='glot'||v.btype=='glot')glotHit(v,b);else if(v.btype==='variola'&&g.variolaMode)variolaHit(v,b.d);else if(v.btype==='ebola'&&g.ebolaMode){if(!(v.bossShield>0)){v.hp-=b.d*(v.ebolaRecovery>0?1.35:1);v.tailPending=Math.min(2.4,(v.tailPending||0)+Math.min(.30,.045+b.d*.035))}v.tailHitTimer=1.35;v.tailRegen=0;v.lastEbolaHitT=g.t}else if(v.btype==='blackPlague'&&g.blackPlagueMode){const colonies=g.viruses.filter(o=>o.plagueColony&&!o.dead&&o.parentBossId===v.id).length;v.hp-=b.d*(colonies?.48:1.2)}else if(v.btype==='sida'&&g.sidaMode){const shield=g.viruses.some(o=>o.sidaParticle&&!o.dead&&o.parentBossId===v.id);v.hp-=b.d*(shield?.38:1.35)}else v.hp-=b.d*(v.btype=='tank'?.5:1);const actualDamage=Math.max(0,hpBeforeHit-v.hp);if(actualDamage>0){customRunEvent('damage',v.boss?'boss':'virus',v,actualDamage);spreadContagionDamage(v,actualDamage)}v.flash=.1;pop(b.x,b.y,'#ffffff',5);sfxPlay('hit');if(v.boss&&v.btype==='malaria'&&!v.dead&&v.hp>0){if(v.malariaFinal){if(Math.random()<.92){const count=Math.random()<.22?3:2;for(let mi=0;mi<count;mi++)if(g.viruses.filter(o=>o.miniMalaria&&!o.dead).length<18)spawnMiniMalaria(v)}}else if(Math.random()<.5)spawnMiniMalaria(v);}if(g.xp.storm>0)chain(v,b.d,g.xp.storm);
+      if((v.boss&&v.btype==='ebola'&&g.ebolaMode?ebolaHitTest(v,b):((b.x-v.x)*(b.x-v.x)+(b.y-v.y)*(b.y-v.y))<(v.r+b.r)*(v.r+b.r))&&!(b.hits&&b.hits.includes(v))){if(b.pierce>0){b.pierce--;(b.hits=b.hits||[]).push(v)}else b.dead=true;if(b.bomb)blast(b.x,b.y,b.d+1+Math.max(0,(b.xb||1)-1),v,b.xb);const hpBeforeHit=v.hp;if(v.type=='glot'||v.btype=='glot')glotHit(v,b);else if(v.btype==='variola'&&g.variolaMode)variolaHit(v,b.d);else if(v.btype==='ebola'&&g.ebolaMode){if(!(v.bossShield>0)){v.hp-=b.d*(v.ebolaRecovery>0?1.35:1);v.tailPending=Math.min(2.4,(v.tailPending||0)+Math.min(.30,.045+b.d*.035))}v.tailHitTimer=1.35;v.tailRegen=0;v.lastEbolaHitT=g.t}else if(v.btype==='blackPlague'&&g.blackPlagueMode){const colonies=g.viruses.filter(o=>o.plagueColony&&!o.dead&&o.parentBossId===v.id).length;v.hp-=b.d*(colonies?.48:1.2)}else if(v.btype==='sida'&&g.sidaMode){const shield=g.viruses.some(o=>o.sidaParticle&&!o.dead&&o.parentBossId===v.id);v.hp-=b.d*(shield?.38:1.35)}else v.hp-=b.d*(v.btype=='tank'?.5:1);const actualDamage=Math.max(0,hpBeforeHit-v.hp);if(actualDamage>0){if(v.boss)wakeBossOnDamage(v);customRunEvent('damage',v.boss?'boss':'virus',v,actualDamage);spreadContagionDamage(v,actualDamage)}v.flash=.1;pop(b.x,b.y,'#ffffff',5);sfxPlay('hit');if(v.boss&&v.btype==='malaria'&&!v.dead&&v.hp>0){if(v.malariaFinal){if(Math.random()<.92){const count=Math.random()<.22?3:2;for(let mi=0;mi<count;mi++)if(g.viruses.filter(o=>o.miniMalaria&&!o.dead).length<18)spawnMiniMalaria(v)}}else if(Math.random()<.5)spawnMiniMalaria(v);}if(g.xp.storm>0)chain(v,b.d,g.xp.storm);
         if(v.hp<=0){v.dead=true;g.score+=v.boss?100*(g.bossKills+1):v.max*10;pop(v.x,v.y,colorFor(v.hp+v.max)[0],v.boss?60:18);
           if(v.boss||v.miniCovid)registerBossDefeat(v);}
       }
@@ -4302,41 +4309,76 @@ function pathogenSpike(x,y,r,angle,len,col,edge){
   ctx.save();ctx.rotate(angle);ctx.strokeStyle=edge;ctx.lineWidth=Math.max(1.5,2.8*S);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(r*.84,0);ctx.lineTo(r*.84+len,0);ctx.stroke();ctx.fillStyle=col;ctx.beginPath();ctx.arc(r*.84+len,0,Math.max(3.3*S,r*.075),0,6.28);ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=1.2*S;ctx.stroke();ctx.restore();
 }
 function drawDengueBossSphere(v){
-  // Dengue: esfera molecular compacta, con pliegues proteicos multicolores.
-  // Geometría ligera: pocos trazos curvos y círculos planos, sin cientos de segmentos,
-  // sombras borrosas ni gradientes por partícula.
+  // Una única esfera viral azul y verde, con pliegues proteicos y estrellas naranjas.
+  // No dibuja fondo, aura exterior ni elementos separados de la esfera.
   const r=v.r,flash=v.flash>0,t=v.ph||0;
-  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(Math.sin(t*.22)*.025);
-  const base=ctx.createRadialGradient(-r*.34,-r*.42,r*.04,0,0,r*1.04);
-  base.addColorStop(0,flash?'#fff':'#9bd8d0');base.addColorStop(.42,flash?'#fff':'#426d79');base.addColorStop(1,flash?'#fff':'#201d3c');
-  ctx.fillStyle=base;ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.fill();
-  ctx.save();ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.clip();
-  const ribbons=[
-    ['#f47b28',-.72,-.36,.72,.35],['#16b9b5',-.8,.12,.62,-.5],['#9b8ac5',-.55,.65,.65,.12],
-    ['#ef8a32',-.18,-.8,.5,.55],['#23c5bd',.1,-.72,-.72,.42],['#a99bcf',.65,-.6,-.55,.55],
-    ['#f28a2d',.75,.12,-.58,-.58],['#20b9b6',.72,.58,-.65,-.18],['#9182b8',.25,.78,-.72,-.25],
-    ['#ed7a2b',-.2,.8,.75,-.18],['#20c5bd',-.78,-.5,.35,.75],['#9b8bc3',.82,-.28,-.18,.75],
-    ['#f18a32',-.55,.05,.8,.58],['#25bdb7',.48,-.78,-.4,.55],['#a493c8',-.82,.42,.42,-.7],
-    ['#ed762b',.18,-.35,-.8,.15],['#20bcb9',.58,.4,-.3,-.8],['#9584bd',-.35,.72,.8,.05]
+  ctx.save();
+  ctx.translate(v.x,v.y);
+  ctx.rotate(Math.sin(t*.22)*.018);
+
+  const sphere=ctx.createRadialGradient(-r*.34,-r*.42,r*.035,0,0,r*1.02);
+  sphere.addColorStop(0,flash?'#ffffff':'#a7f2df');
+  sphere.addColorStop(.32,flash?'#ffffff':'#35c8b9');
+  sphere.addColorStop(.72,flash?'#ffffff':'#176f91');
+  sphere.addColorStop(1,flash?'#ffffff':'#123d68');
+  ctx.fillStyle=sphere;
+  ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.fill();
+
+  ctx.save();
+  ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.clip();
+
+  // Pliegues gruesos, entrelazados y orgánicos: predominan azul y verde.
+  const folds=[
+    ['#28d4b5',-.86,-.42,.58,.56],['#258bb0',-.78,.20,.72,-.50],
+    ['#36c9a9',-.52,.76,.65,-.12],['#267ca7',-.18,-.86,.48,.72],
+    ['#35d1b2',.18,-.78,-.72,.48],['#247ca4',.78,-.54,-.48,.62],
+    ['#39cbb0',.82,.12,-.70,-.48],['#237ba0',.72,.66,-.62,-.18],
+    ['#39c6a7',.18,.82,-.76,-.24],['#2588ad',-.30,.62,.82,.12],
+    ['#32cdb0',-.78,-.62,.34,.72],['#2479a0',.84,-.22,-.16,.76],
+    ['#35c8a9',-.58,.02,.78,.56],['#267fa6',.50,-.82,-.42,.54],
+    ['#3bd1b1',-.82,.42,.42,-.72],['#247da3',.12,-.38,-.82,.20],
+    ['#36c7aa',.58,.42,-.34,-.82],['#287da4',-.34,.78,.80,.02]
   ];
-  for(let i=0;i<ribbons.length;i++){
-    const [col,x1,y1,x2,y2]=ribbons[i],w=r*(.075+(i%3)*.012);
-    const ax=x1*r*.72,ay=y1*r*.72,bx=x2*r*.72,by=y2*r*.72,bend=((i%4)-1.5)*r*.12;
-    ctx.beginPath();ctx.moveTo(ax,ay);ctx.bezierCurveTo(ax+bend,ay-r*.28,bx-bend,by+r*.28,bx,by);
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=flash?'#fff':'rgba(18,18,39,.72)';ctx.lineWidth=w*1.28;ctx.stroke();
+  for(let i=0;i<folds.length;i++){
+    const [col,x1,y1,x2,y2]=folds[i];
+    const ax=x1*r*.72,ay=y1*r*.72,bx=x2*r*.72,by=y2*r*.72;
+    const bend=((i%4)-1.5)*r*.13,w=r*(.072+(i%3)*.012);
+    ctx.beginPath();ctx.moveTo(ax,ay);
+    ctx.bezierCurveTo(ax+bend,ay-r*.28,bx-bend,by+r*.28,bx,by);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.strokeStyle=flash?'#fff':'rgba(5,48,75,.34)';ctx.lineWidth=w*1.24;ctx.stroke();
     ctx.strokeStyle=flash?'#fff':col;ctx.lineWidth=w;ctx.stroke();
-    ctx.strokeStyle=flash?'rgba(255,255,255,.8)':'rgba(255,238,211,.34)';ctx.lineWidth=Math.max(1.2*S,w*.18);ctx.stroke();
+    ctx.strokeStyle=flash?'rgba(255,255,255,.8)':'rgba(190,255,235,.28)';
+    ctx.lineWidth=Math.max(1.2*S,w*.16);ctx.stroke();
   }
-  const beadColors=['#ff9a38','#32d1c7','#b5a5d5','#f27d31','#27bcb8','#9688c2'];
-  for(let i=0;i<32;i++){
-    const a=i*2.399963,q=.12+.73*((i*13)%37)/36,x=Math.cos(a)*q*r*.88,y=Math.sin(a)*q*r*.78,z=r*(.026+.012*(i%3));
-    ctx.fillStyle=flash?'#fff':beadColors[i%beadColors.length];ctx.beginPath();ctx.arc(x,y,z*1.55,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle=flash?'rgba(255,255,255,.9)':'rgba(255,239,213,.48)';ctx.beginPath();ctx.arc(x-z*.28,y-z*.32,z*.48,0,Math.PI*2);ctx.fill();
+
+  // Estrellas naranja intenso, integradas sobre la superficie.
+  const star=(x,y,size,rot)=>{
+    ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();
+    for(let k=0;k<10;k++){
+      const a=-Math.PI/2+k*Math.PI/5,rr=k%2?size*.43:size;
+      const px=Math.cos(a)*rr,py=Math.sin(a)*rr;
+      if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+    }
+    ctx.closePath();ctx.fillStyle=flash?'#fff':'#ff8b24';
+    ctx.strokeStyle=flash?'#fff':'#d85b18';ctx.lineWidth=Math.max(1,1.25*S);
+    ctx.fill();ctx.stroke();ctx.restore();
+  };
+  for(let i=0;i<13;i++){
+    const a=i*2.399963+.35,q=.14+.68*((i*11)%17)/16;
+    star(Math.cos(a)*q*r*.82,Math.sin(a)*q*r*.78,r*(.075+.018*(i%3)),a*.28);
   }
-  ctx.restore();ctx.globalAlpha=.28;ctx.strokeStyle='#effff8';ctx.lineWidth=2*S;
-  ctx.beginPath();ctx.ellipse(-r*.27,-r*.49,r*.37,r*.14,-.48,Math.PI,Math.PI*2);ctx.stroke();
-  ctx.globalAlpha=1;ctx.strokeStyle=flash?'#fff':'#18233a';ctx.lineWidth=2.5*S;ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.stroke();ctx.restore();
-  ctx.save();ctx.fillStyle='#d7fff3';ctx.font='900 '+Math.max(12,Math.round(15*S))+'px system-ui,Arial,sans-serif';ctx.textAlign='center';ctx.fillText(BNAME.dengue,v.x,v.y-r*1.25);ctx.restore();
+
+  ctx.restore();
+  // Iluminación suave de la propia esfera; sin contorno negro.
+  ctx.globalAlpha=.22;ctx.strokeStyle='#e3fff5';ctx.lineWidth=2*S;
+  ctx.beginPath();ctx.ellipse(-r*.28,-r*.48,r*.34,r*.12,-.45,Math.PI,Math.PI*2);ctx.stroke();
+  ctx.globalAlpha=1;
+  ctx.strokeStyle=flash?'#fff':'rgba(9,65,91,.5)';ctx.lineWidth=1.6*S;
+  ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.stroke();
+  ctx.restore();
+  ctx.save();ctx.fillStyle='#d7fff3';ctx.font='900 '+Math.max(12,Math.round(15*S))+'px system-ui,Arial,sans-serif';
+  ctx.textAlign='center';ctx.fillText(BNAME.dengue,v.x,v.y-r*1.25);ctx.restore();
 }
 function drawVariolaBoss(v){
   const r=v.r,flash=v.flash>0,phase=v.variolaPhase||1;ctx.save();ctx.translate(v.x,v.y);ctx.rotate(Math.sin(v.ph*.18)*.025);
@@ -5385,7 +5427,7 @@ scheduleLoop();
 /* Sistema de logros: se evalua cada 400 ms leyendo el estado de la partida (g) y se guarda en localStorage. */
 (() => {
   const KEY = 'soapAchV1';
-  const fmt = (n) => Math.round(n).toLocaleString('es-AR');
+  const fmt = (n) => { const x=Number(n); return Number.isFinite(x) ? Math.max(0,Math.round(x)).toLocaleString('es-AR') : '0'; };
   const load = () => {
     try {
       const o = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -5394,6 +5436,8 @@ scheduleLoop();
     return { done: {}, stats: { renames: 0, games: 0, bosses: 0, bossSectionKills: 0, playSec: 0, bestScore: 0, lastName: null } };
   };
   const state = load();
+  for (const k of ['renames','games','bosses','bossSectionKills','playSec','bestScore','bestTime']) { const n=Number(state.stats[k]); state.stats[k]=Number.isFinite(n)&&n>0?n:0; }
+  const readValue = (a,c) => { try { const n=Number(a.val(c)); return Number.isFinite(n)?Math.max(0,n):0; } catch (_) { return 0; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) { /* sin almacenamiento */ } };
   if (state.stats.lastName === null) { try { state.stats.lastName = CUST.txt || 'SOAP'; } catch (_) { state.stats.lastName = 'SOAP'; } }
 
@@ -5492,11 +5536,12 @@ scheduleLoop();
 
   let lastG = null;
   let run = null;
+  let latestCtx = {score:0,allies:0,time:0,cleanTime:0,realism:0,perks:0,gold:0,mintPlayer:0,mintAlly:0};
   const officialBossFight = G => !G.creative && !G.adminDmg && !!(G.dengueMode||G.tuberculosisMode||G.malariaMode||G.influenzaMode||G.variolaMode||G.ebolaMode||G.blackPlagueMode||G.rabiesMode||G.sidaMode||G.covidMode||G.cancerMode||G.ecjMode||G.greenFluMode);
   const tick = () => {
-    let G;
-    try { G = g; } catch (_) { return; }
-    if (!G) return;
+    let G = null;
+    try { G = (typeof g !== 'undefined') ? g : null; } catch (_) { G = null; }
+    if (!G) { for (const a of LIST) if (!state.done[a.id] && readValue(a,latestCtx) >= a.goal) unlock(a); return; }
     if (G !== lastG) { lastG = G; run = { counted: false, startLives: null, cleanTime: 0, boss0: G.bossKills || 0 }; }
     const kills = (G.bossKills || 0) - run.boss0;
     if (kills > 0) {
@@ -5506,7 +5551,7 @@ scheduleLoop();
       save();
     }
     const active = G.started && !G.over;
-    if (!active) { for (const a of LIST) if (!state.done[a.id] && a.val({score:0,allies:0,time:0,cleanTime:0,realism:0,perks:0,gold:0,mintPlayer:0,mintAlly:0}) >= a.goal) unlock(a); return; }
+    if (!active) { for (const a of LIST) if (!state.done[a.id] && readValue(a,latestCtx) >= a.goal) unlock(a); return; }
     if (!run.counted) { run.counted = true; state.stats.games++; }
     const official = !G.creative && !G.adminDmg;
     if (!G.paused && !G.pick && !G.cmenu) {
@@ -5520,9 +5565,11 @@ scheduleLoop();
     const hex = (()=>{try{return String(CUST.hex||'').toLowerCase()}catch(_){return ''}})();
     const playerMint = (()=>{try{return CUST.col==='custom' && hex==='#3fcd97'}catch(_){return false}})();
     const allyMint = (()=>{try{return !!(G.allies||[]).some(a=>a.col==='green' && SOAPC.green && String(SOAPC.green[0]).toLowerCase()==='#6fd68a')}catch(_){return false}})();
-    const ctxv = { score: official ? G.score || 0 : 0, allies: official ? (G.allies ? G.allies.length : 0) : 0, time: official ? G.t || 0 : 0, cleanTime: official ? run.cleanTime : 0, realism: sh, perks: official ? perkTotal : 0, gold: official ? goldTotal : 0, mintPlayer: official && playerMint ? 1 : 0, mintAlly: official && allyMint ? 1 : 0 };
+    const ctxv = { score: official ? (Number(G.score)||0) : 0, allies: official ? (Array.isArray(G.allies) ? G.allies.length : 0) : 0, time: official ? (Number(G.t)||0) : 0, cleanTime: official ? (Number(run.cleanTime)||0) : 0, realism: Number(sh)||0, perks: official ? perkTotal : 0, gold: official ? goldTotal : 0, mintPlayer: official && playerMint ? 1 : 0, mintAlly: official && allyMint ? 1 : 0 };
+    latestCtx = ctxv;
     if (official && ctxv.score > state.stats.bestScore) state.stats.bestScore = ctxv.score;
-    for (const a of LIST) if (!state.done[a.id] && a.val(ctxv) >= a.goal) unlock(a);
+    if (official && ctxv.time > state.stats.bestTime) state.stats.bestTime = ctxv.time;
+    for (const a of LIST) if (!state.done[a.id] && readValue(a,ctxv) >= a.goal) unlock(a);
   };
   setInterval(tick, 400);
   setInterval(save, 10000);
@@ -5545,14 +5592,15 @@ scheduleLoop();
     const total = LIST.length, got = LIST.filter((a) => state.done[a.id]).length;
     const rows = LIST.map((a) => {
       const done = !!state.done[a.id];
-      const v = a.id.startsWith('clean') ? state.stats.bestScore : a.id === 'survive5' || a.id === 'survive10' ? (state.stats.bestTime || 0) : a.val(live);
-      const pct = done ? 100 : Math.max(0, Math.min(100, (v / a.goal) * 100));
+      const raw = a.id.startsWith('clean') ? state.stats.bestScore : a.id.startsWith('survive') ? state.stats.bestTime : readValue(a,Object.assign({}, live, latestCtx));
+      const v = Number.isFinite(Number(raw)) ? Math.max(0,Number(raw)) : 0;
+      const pct = done ? 100 : (Number.isFinite(Number(a.goal)) && Number(a.goal)>0 ? Math.max(0, Math.min(100, (v / a.goal) * 100)) : 0);
       const secretLocked = !!a.secret && !done;
       return '<li class="ach-row' + (done ? ' done' : '') + ' tier-' + a.tier + (secretLocked ? ' ach-secret' : '') + '"><div class="ach-medal">' + medal(a.tier, !done) + '</div>' +
         '<div class="ach-info"><b>' + a.name + '</b><span>' + a.desc + '</span>' +
         (secretLocked ? '<small class="ach-secret-hint">Logro secreto · Pista</small>' : '<div class="ach-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(pct) + '"><i style="width:' + pct + '%"></i></div><small>' + (done ? 'Completado' : progressText(a, v)) + '</small>') + '</div></li>';
     }).join('');
-    box.innerHTML = '<h1>Logros</h1><div class="ach-summary"><b>' + got + '</b> de ' + total + ' desbloqueados<div class="ach-bar big"><i style="width:' + (got / total * 100) + '%"></i></div></div>' +
+    box.innerHTML = '<h1>Logros</h1><div class="ach-summary"><b>' + got + '</b> de ' + total + ' desbloqueados<div class="ach-bar big"><i style="width:' + (total ? got / total * 100 : 0) + '%"></i></div></div>' +
       '<ul class="ach-list">' + rows + '</ul><div class="mbtns"><button id="achBack">Volver</button></div>';
     msg.style.display = 'flex'; msg.style.zIndex = '96';
     document.getElementById('achBack').onclick = showStart;
@@ -5577,220 +5625,6 @@ scheduleLoop();
   injectButton();
   // Guarda el mejor tiempo para mostrar progreso de supervivencia.
   setInterval(() => { try { if (g && g.started && !g.creative && !g.adminDmg && (g.t || 0) > (state.stats.bestTime || 0)) state.stats.bestTime = g.t; } catch (_) { /* sin partida */ } }, 2000);
-})();
-
-</script>
-<script>
-/* Audio mejorado: cadena maestra (compresor + reverb), efectos en capas con paneo, musica con pads, arpegios y bateria sintetizada. */
-(() => {
-  let upgraded = false;
-  let reverbIn = null;
-  let noiseBuf = null;
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const perf = () => { try { return !!PERF_MODE; } catch (_) { return false; } };
-
-  const makeImpulse = (ac, seconds, decay) => {
-    const len = Math.floor(ac.sampleRate * seconds);
-    const buf = ac.createBuffer(2, len, ac.sampleRate);
-    for (let c = 0; c < 2; c++) {
-      const d = buf.getChannelData(c);
-      let lp = 0;
-      for (let i = 0; i < len; i++) {
-        const t = i / len;
-        lp += (Math.random() * 2 - 1 - lp) * (.55 - t * .4); // pasa-bajos que oscurece la cola
-        d[i] = lp * Math.pow(1 - t, decay);
-      }
-    }
-    return buf;
-  };
-
-  const upgrade = () => {
-    if (upgraded || !SFX_CTX || !SFX_BUS || !MUSIC_BUS) return;
-    upgraded = true;
-    const ac = SFX_CTX;
-    const comp = ac.createDynamicsCompressor();
-    comp.threshold.value = -16; comp.knee.value = 20; comp.ratio.value = 4; comp.attack.value = .005; comp.release.value = .24;
-    const master = ac.createGain();
-    master.gain.value = .92;
-    SFX_BUS.disconnect(); MUSIC_BUS.disconnect();
-    SFX_BUS.connect(comp); MUSIC_BUS.connect(comp);
-    comp.connect(master); master.connect(ac.destination);
-    if (!perf()) {
-      const conv = ac.createConvolver();
-      conv.buffer = makeImpulse(ac, 2.4, 2.6);
-      reverbIn = ac.createGain(); reverbIn.gain.value = 1;
-      const wet = ac.createGain(); wet.gain.value = .5;
-      reverbIn.connect(conv); conv.connect(wet); wet.connect(comp);
-      const sSend = ac.createGain(); sSend.gain.value = .2;
-      const mSend = ac.createGain(); mSend.gain.value = .3;
-      SFX_BUS.connect(sSend); sSend.connect(reverbIn);
-      MUSIC_BUS.connect(mSend); mSend.connect(reverbIn);
-    }
-  };
-  const baseEnsure = ensureAudioGraph;
-  ensureAudioGraph = function () {
-    const r = baseEnsure.apply(this, arguments);
-    try { upgrade(); } catch (e) { console.warn('Soap audio: mejora no disponible', e); }
-    return r;
-  };
-
-  const getNoise = (ac) => {
-    if (noiseBuf && noiseBuf.sampleRate === ac.sampleRate) return noiseBuf;
-    const len = ac.sampleRate * 1.5;
-    noiseBuf = ac.createBuffer(1, len, ac.sampleRate);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    return noiseBuf;
-  };
-  const panner = (ac, v) => { if (!ac.createStereoPanner) return null; const p = ac.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, v)); return p; };
-  const route = (ac, node, bus, pan) => {
-    const p = panner(ac, pan || 0);
-    if (p) { node.connect(p); p.connect(bus); } else node.connect(bus);
-  };
-  const tone = (f1, f2, dur, vol, type, delay, pan, bus) => {
-    const ac = SFX_CTX; if (!ac) return;
-    const t = ac.currentTime + (delay || 0);
-    const o = ac.createOscillator(), e = ac.createGain();
-    o.type = type || 'sine';
-    o.frequency.setValueAtTime(Math.max(30, f1), t);
-    if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + dur);
-    e.gain.setValueAtTime(.0001, t);
-    e.gain.exponentialRampToValueAtTime(Math.max(.0002, Math.min(.9, vol * 3)), t + .006);
-    e.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(e); route(ac, e, bus || SFX_BUS || ac.destination, pan);
-    o.start(t); o.stop(t + dur + .03);
-  };
-  const noise = (dur, vol, ftype, f1, f2, delay, pan, bus) => {
-    const ac = SFX_CTX; if (!ac) return;
-    const t = ac.currentTime + (delay || 0);
-    const s = ac.createBufferSource(), f = ac.createBiquadFilter(), e = ac.createGain();
-    s.buffer = getNoise(ac); s.loop = true;
-    f.type = ftype || 'lowpass';
-    f.frequency.setValueAtTime(Math.max(40, f1), t);
-    if (f2) f.frequency.exponentialRampToValueAtTime(Math.max(40, f2), t + dur);
-    e.gain.setValueAtTime(.0001, t);
-    e.gain.exponentialRampToValueAtTime(Math.max(.0002, Math.min(.9, vol * 3)), t + .008);
-    e.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    s.connect(f); f.connect(e); route(ac, e, bus || SFX_BUS || ac.destination, pan);
-    s.start(t, Math.random()); s.stop(t + dur + .03);
-  };
-  const midi = (n) => 440 * Math.pow(2, (n - 69) / 12);
-
-  /* ---------- Efectos en capas sobre los sonidos originales ---------- */
-  const baseSfx = sfxPlay;
-  const layers = {
-    shoot: () => { const f = rnd(520, 760); tone(f, f * 1.7, .09, .016, 'sine', 0, rnd(-.25, .25)); },
-    hit: () => { tone(rnd(600, 820), 190, .07, .022, 'sine', 0, rnd(-.3, .3)); noise(.05, .014, 'highpass', 5200, 3000, 0, rnd(-.4, .4)); },
-    explosion: () => { tone(110, 34, .55, .075, 'sine'); noise(.6, .05, 'lowpass', 2200, 110, 0, rnd(-.3, .3)); noise(.12, .03, 'highpass', 4000, 1500); },
-    pickup: () => { [0, 4, 7].forEach((n, i) => tone(midi(84 + n), 0, .22, .012, 'sine', i * .05, (i - 1) * .3)); },
-    gold: () => { [0, 4, 7, 12].forEach((n, i) => tone(midi(88 + n), 0, .3, .011, 'triangle', i * .06, (i - 1.5) * .3)); noise(.35, .006, 'highpass', 7000, 9000, .05); },
-    bosskill: () => { tone(90, 30, .9, .09, 'sine'); [0, 4, 7, 12, 16].forEach((n, i) => tone(midi(72 + n), 0, .6, .012, 'triangle', .12 + i * .07, (i - 2) * .25)); },
-    damage: () => { tone(160, 60, .28, .06, 'sawtooth'); noise(.16, .03, 'lowpass', 900, 160); },
-    gameover: () => { [0, -3, -7, -12].forEach((n, i) => tone(midi(64 + n), 0, .7, .018, 'triangle', .2 + i * .22, (i - 1.5) * .2)); },
-    boss: () => { tone(55, 38, 1.1, .07, 'sawtooth'); noise(1, .02, 'lowpass', 500, 90); },
-    start: () => { tone(midi(79), 0, .5, .01, 'sine', .3); tone(midi(86), 0, .6, .008, 'sine', .38); },
-  };
-  sfxPlay = function (kind) {
-    const before = SFX_LAST[kind];
-    baseSfx.apply(this, arguments);
-    try {
-      if (CUST.sfx === false || !SFX_CTX || SFX_CTX.state !== 'running') return;
-      const gated = kind === 'shoot' || kind === 'hit' || kind === 'explosion';
-      if (gated && SFX_LAST[kind] === before) return; // el original descarto este disparo por frecuencia
-      if (perf() && (kind === 'shoot' || kind === 'hit')) return;
-      const fn = layers[kind]; if (fn) fn();
-      const D = window.SOAP_DEVICE;
-      if (D && (kind === 'damage' || kind === 'explosion' || kind === 'bosskill')) D.haptic(kind === 'damage' ? 35 : 18);
-    } catch (_) { /* las capas son opcionales */ }
-  };
-
-  /* ---------- Musica: notas con filtro y voces desafinadas ---------- */
-  musicNote = function (freq, dur, vol, wave, delay) {
-    const ac = SFX_CTX;
-    if (!ac || !MUSIC_BUS || !Number.isFinite(freq) || freq <= 0) return;
-    const t = ac.currentTime + (delay || 0);
-    const env = ac.createGain(), f = ac.createBiquadFilter();
-    f.type = 'lowpass';
-    f.frequency.setValueAtTime(Math.min(9000, freq * 7), t);
-    f.frequency.exponentialRampToValueAtTime(Math.max(380, freq * 2.2), t + dur);
-    const peak = Math.max(.0002, Math.min(.9, vol * 3.1));
-    const atk = dur > .4 ? .05 : .012;
-    env.gain.setValueAtTime(.0001, t);
-    env.gain.exponentialRampToValueAtTime(peak, t + atk);
-    env.gain.exponentialRampToValueAtTime(Math.max(.0002, peak * .55), t + Math.min(dur * .45, .26));
-    env.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    const dets = perf() ? [0] : [-6, 6];
-    for (const dt of dets) {
-      const o = ac.createOscillator();
-      o.type = wave || 'triangle';
-      o.frequency.setValueAtTime(freq, t); o.detune.value = dt;
-      o.connect(f); o.start(t); o.stop(t + dur + .03);
-    }
-    f.connect(env);
-    route(ac, env, MUSIC_BUS, ((freq % 11) / 11 - .5) * .6);
-  };
-  musicKick = function (delay, vol) {
-    delay = delay || 0; vol = vol || .04;
-    tone(150, 46, .16, vol * 1.1, 'sine', delay, 0, MUSIC_BUS);
-    tone(60, 42, .22, vol * .7, 'triangle', delay + .01, 0, MUSIC_BUS);
-    noise(.012, vol * .3, 'highpass', 2500, 0, delay, 0, MUSIC_BUS);
-  };
-  musicSnare = function (delay, vol) {
-    delay = delay || 0; vol = vol || .018;
-    noise(.13, vol * 1.5, 'bandpass', 2600, 1800, delay, .05, MUSIC_BUS);
-    tone(210, 150, .08, vol * .8, 'triangle', delay, 0, MUSIC_BUS);
-  };
-  const baseTick = musicTick;
-  musicTick = function () {
-    const before = MUSIC_STEP;
-    baseTick.apply(this, arguments);
-    if (MUSIC_STEP === before || !MUSIC_TRACK || !SFX_CTX) return; // la nota no se programo
-    try {
-      const tr = MUSIC_TRACK, step = before % 32, beat = step % 8, bar = Math.floor(step / 8);
-      const bpm = Math.max(70, Math.min(170, tr.bpm || 120));
-      const barSec = 240 / bpm;
-      const root = tr.root || 60;
-      const chordRoot = root + (tr.progression[bar % tr.progression.length] || 0);
-      const chord = tr.chord || [0, 3, 7, 10];
-      const full = !perf();
-      if (beat === 0 && full) {
-        chord.forEach((c, j) => musicNote(midi(chordRoot + c - 12), barSec * 1.05, .0075, 'sawtooth', j * .03)); // pad envolvente
-      }
-      if (full && tr.drums >= 1 && step % 2 === 0) noise(.035, .007 + (beat === 0 ? .003 : 0), 'highpass', 7500, 6500, .02, ((step % 4) - 1.5) * .12, MUSIC_BUS); // hi-hat cerrado
-      if (full && tr.drums >= 2 && beat === 6) noise(.16, .008, 'highpass', 6500, 9000, .02, .15, MUSIC_BUS); // hi-hat abierto
-      if (full && step % 2 === 1 && tr.drums >= 1) { // arpegio brillante
-        const n = chord[(step >> 1) % chord.length];
-        musicNote(midi(chordRoot + n + 12), .22, .008, 'sine', .03);
-      }
-      if (!tr.drums && beat === 0 && full) musicNote(midi(chordRoot + 12 + chord[bar % chord.length]), 1.4, .006, 'sine', .1); // campanas del menu
-    } catch (_) { /* decoracion opcional */ }
-  };
-
-  /* ---------- Sonidos de interfaz y logros ---------- */
-  window.SoapAudio = {
-    achievement(tier) {
-      const ac = ensureAudioGraph(); if (!ac || CUST.sfx === false) return;
-      if (ac.state === 'suspended') ac.resume().catch(() => {});
-      const base = { bronze: 72, silver: 76, gold: 79, platinum: 84, special: 77 }[tier] || 76;
-      const notes = tier === 'platinum' ? [0, 4, 7, 12, 16, 19] : [0, 4, 7, 12];
-      notes.forEach((n, i) => {
-        tone(midi(base + n), 0, .9, .02, 'sine', i * .09, (i / notes.length - .5) * .8);
-        tone(midi(base + n + 12), 0, .6, .008, 'triangle', i * .09 + .02, (i / notes.length - .5) * .8);
-      });
-      noise(.9, .006, 'highpass', 6000, 10000, .1);
-    },
-    click() { tone(1250, 820, .045, .01, 'sine'); },
-  };
-  let lastClick = 0;
-  document.addEventListener('pointerdown', (e) => {
-    const b = e.target && e.target.closest && e.target.closest('button');
-    if (!b || CUST.sfx === false || !SFX_CTX || SFX_CTX.state !== 'running') return;
-    const now = performance.now();
-    if (now - lastClick < 60) return;
-    lastClick = now;
-    window.SoapAudio.click();
-    const D = window.SOAP_DEVICE; if (D) D.haptic(8);
-  }, { capture: true, passive: true });
 })();
 
 </script></body></html>
