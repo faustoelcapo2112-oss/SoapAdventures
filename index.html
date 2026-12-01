@@ -2496,12 +2496,16 @@ function spawnScheduledBossWave(){
   }
   if(spawned.length===1)delete spawned[0].pairId;
 }
+// Progreso persistente de la cadena BOSSES, separado del contador de la partida.
+const BOSS_PROGRESS_KEY='soapBossProgressV1';
+function recordBossProgress(btype){if(g.adminBossCreative)return;const map={dengue:0,tuberculosis:1,malaria:2,influenza:3,variola:4,ebola:5,blackPlague:6,rabies:7,sida:8,covid:9,cancer:10,ecj:11,greenFlu:12};const idx=map[btype];if(idx===undefined)return;let saved=[];try{saved=JSON.parse(localStorage.getItem(BOSS_PROGRESS_KEY)||'[]')}catch(_){}if(!Array.isArray(saved))saved=[];if(!saved.includes(idx)){saved.push(idx);try{localStorage.setItem(BOSS_PROGRESS_KEY,JSON.stringify(saved))}catch(_){}}}
 function registerBossDefeat(v){
   if(v.miniCovid&&!v.rewardRegistered){v.rewardRegistered=true;v.dead=true;if(g.adv)dropCovidBossExclusive(v);else openCovidGiftPick();return}
   if(!v.boss||v.noReward||v.rewardRegistered)return;
   unlockBossPower('impulse');
   sfxPlay('bosskill');
   v.rewardRegistered=true;
+  if((g.dengueMode&&v.btype==='dengue')||(g.tuberculosisMode&&v.btype==='tuberculosis')||(g.malariaMode&&v.btype==='malaria')||(g.influenzaMode&&v.btype==='influenza')||(g.variolaMode&&v.btype==='variola')||(g.ebolaMode&&v.btype==='ebola')||(g.blackPlagueMode&&v.btype==='blackPlague')||(g.rabiesMode&&v.btype==='rabies')||(g.sidaMode&&v.btype==='sida')||(g.covidMode&&v.btype==='covid')||(g.cancerMode&&v.btype==='cancer')||(g.ecjMode&&v.btype==='ecj')||(g.greenFluMode&&v.btype==='greenFlu'))recordBossProgress(v.btype);
   if(g.ecjMode&&v.btype==='ecj'&&v.ecjPart){if(g.viruses.some(o=>o!==v&&o.boss&&o.ecjPart&&!o.dead)){return}grantBossCodeDrop();g.bossKills++;g.over=true;g.t0=performance.now();showFinalBossVictory('🧠 ECJ','Destruiste todos los fragmentos priónicos.');return}
   if(g.greenFluMode&&v.btype==='greenFlu'){grantBossCodeDrop();g.bossKills++;g.over=true;g.t0=performance.now();showFinalBossVictory('🟢 Gripe Verde','La infección perdió su último foco y los infectados dejaron de propagarse.');return}
   if(g.dengueMode&&v.btype==='dengue'){grantBossCodeDrop();g.bossKills++;unlockBossPower('mosquitoAlly');unlockTuberculosis();g.over=true;g.t0=performance.now();showDengueVictory();return}if(g.tuberculosisMode&&v.btype==='tuberculosis'){if(g.viruses.some(o=>o!==v&&o.boss&&o.btype==='tuberculosis'&&!o.dead))return;grantBossCodeDrop();g.bossKills++;unlockTuberculosisDash();unlockMalaria();g.over=true;g.t0=performance.now();showTuberculosisVictory();return}if(g.malariaMode&&v.btype==='malaria'){grantBossCodeDrop();g.bossKills++;unlockBossPower('malariaStartDash');unlockInfluenza();g.over=true;g.t0=performance.now();showMalariaVictory();return}if(g.influenzaMode&&v.btype==='influenza'){grantBossCodeDrop();g.bossKills++;unlockContagion();unlockVariola();g.over=true;g.t0=performance.now();showInfluenzaVictory();return}if(g.variolaMode&&v.btype==='variola'){grantBossCodeDrop();g.bossKills++;unlockCapsule();unlockEbola();g.over=true;g.t0=performance.now();showVariolaVictory();return}if(g.ebolaMode&&v.btype==='ebola'){grantBossCodeDrop();g.bossKills++;unlockBossPower('up');unlockBlackPlague();g.over=true;g.t0=performance.now();showEbolaVictory();return}if(g.blackPlagueMode&&v.btype==='blackPlague'){grantBossCodeDrop();g.bossKills++;unlockBossPower('plagueBoost');unlockRabies();g.over=true;g.t0=performance.now();showBlackPlagueVictory();return}if(g.rabiesMode&&v.btype==='rabies'){grantBossCodeDrop();g.bossKills++;SIDA_UNLOCKED=true;try{localStorage.setItem('soapSidaUnlocked','1')}catch(e){}g.over=true;g.t0=performance.now();showRabiesVictory();return}
@@ -4295,50 +4299,40 @@ function pathogenSpike(x,y,r,angle,len,col,edge){
   ctx.save();ctx.rotate(angle);ctx.strokeStyle=edge;ctx.lineWidth=Math.max(1.5,2.8*S);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(r*.84,0);ctx.lineTo(r*.84+len,0);ctx.stroke();ctx.fillStyle=col;ctx.beginPath();ctx.arc(r*.84+len,0,Math.max(3.3*S,r*.075),0,6.28);ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=1.2*S;ctx.stroke();ctx.restore();
 }
 function drawDengueBossSphere(v){
-  const r=v.r,flash=v.flash>0,t=v.ph||g.t||0;
-  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(Math.sin(t*.22)*.035);
-  // Núcleo esférico oscuro: las proteínas de colores ocupan casi toda la superficie.
-  const base=ctx.createRadialGradient(-r*.34,-r*.42,r*.04,0,0,r*1.08);
-  base.addColorStop(0,flash?'#fff':'#b5e9db');base.addColorStop(.34,flash?'#fff':'#287c7d');base.addColorStop(.72,flash?'#fff':'#42415f');base.addColorStop(1,flash?'#fff':'#171a31');
+  // Dengue: esfera molecular compacta, con pliegues proteicos multicolores.
+  // Geometría ligera: pocos trazos curvos y círculos planos, sin cientos de segmentos,
+  // sombras borrosas ni gradientes por partícula.
+  const r=v.r,flash=v.flash>0,t=v.ph||0;
+  ctx.save();ctx.translate(v.x,v.y);ctx.rotate(Math.sin(t*.22)*.025);
+  const base=ctx.createRadialGradient(-r*.34,-r*.42,r*.04,0,0,r*1.04);
+  base.addColorStop(0,flash?'#fff':'#9bd8d0');base.addColorStop(.42,flash?'#fff':'#426d79');base.addColorStop(1,flash?'#fff':'#201d3c');
   ctx.fillStyle=base;ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.fill();
   ctx.save();ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.clip();
-  const colors=['#f47722','#12bdb7','#9386bb','#f28b2e','#20c9bf','#a99bcf'];
-  // Cadenas proteicas gruesas, entrelazadas en bucles de distintos tamaños y orientaciones.
-  // Los centros se reparten por toda la cara visible para evitar que queden solo en el perímetro.
-  const strands=36;
-  for(let i=0;i<strands;i++){
-    const a=i*2.399+t*.009,ring=.08+.43*((i*7)%13)/12;
-    const cx=Math.cos(a)*r*ring,cy=Math.sin(a)*r*ring*.82;
-    const rx=r*(.39+.25*((i*3)%5)/4),ry=r*(.25+.20*((i*5)%7)/6);
-    const rot=a*.53+((i%5)-2)*.19,cr=Math.cos(rot),sr=Math.sin(rot);
-    const pts=[];
-    for(let j=0;j<=144;j++){
-      const q=j/144*Math.PI*2;
-      const wob=1+.12*Math.sin(q*(2+(i%3))+i*.67)+.055*Math.sin(q*5-i*.31);
-      let x=cx+(rx*Math.cos(q)*wob)*cr-(ry*Math.sin(q)*wob)*sr;
-      let y=cy+(rx*Math.cos(q)*wob)*sr+(ry*Math.sin(q)*wob)*cr;
-      const max=r*.91,d=Math.hypot(x,y);if(d>max){x*=max/d;y*=max/d}
-      pts.push([x,y]);
-    }
-    const col=colors[(i*5+Math.floor(i/4))%colors.length],w=r*(.115+.035*(i%4)/3);
-    ctx.beginPath();pts.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
-    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgba(20,20,43,.72)';ctx.lineWidth=w*1.24;ctx.shadowColor=col;ctx.shadowBlur=5*S;ctx.stroke();
-    ctx.shadowBlur=2.5*S;ctx.strokeStyle=flash?'#fff':col;ctx.lineWidth=w;ctx.stroke();
-    // Reflejo longitudinal fino para dar volumen de tubo orgánico.
-    ctx.shadowBlur=0;ctx.strokeStyle=flash?'rgba(255,255,255,.9)':'rgba(255,245,225,.38)';ctx.lineWidth=Math.max(1.5*S,w*.17);ctx.stroke();
+  const ribbons=[
+    ['#f47b28',-.72,-.36,.72,.35],['#16b9b5',-.8,.12,.62,-.5],['#9b8ac5',-.55,.65,.65,.12],
+    ['#ef8a32',-.18,-.8,.5,.55],['#23c5bd',.1,-.72,-.72,.42],['#a99bcf',.65,-.6,-.55,.55],
+    ['#f28a2d',.75,.12,-.58,-.58],['#20b9b6',.72,.58,-.65,-.18],['#9182b8',.25,.78,-.72,-.25],
+    ['#ed7a2b',-.2,.8,.75,-.18],['#20c5bd',-.78,-.5,.35,.75],['#9b8bc3',.82,-.28,-.18,.75],
+    ['#f18a32',-.55,.05,.8,.58],['#25bdb7',.48,-.78,-.4,.55],['#a493c8',-.82,.42,.42,-.7],
+    ['#ed762b',.18,-.35,-.8,.15],['#20bcb9',.58,.4,-.3,-.8],['#9584bd',-.35,.72,.8,.05]
+  ];
+  for(let i=0;i<ribbons.length;i++){
+    const [col,x1,y1,x2,y2]=ribbons[i],w=r*(.075+(i%3)*.012);
+    const ax=x1*r*.72,ay=y1*r*.72,bx=x2*r*.72,by=y2*r*.72,bend=((i%4)-1.5)*r*.12;
+    ctx.beginPath();ctx.moveTo(ax,ay);ctx.bezierCurveTo(ax+bend,ay-r*.28,bx-bend,by+r*.28,bx,by);
+    ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=flash?'#fff':'rgba(18,18,39,.72)';ctx.lineWidth=w*1.28;ctx.stroke();
+    ctx.strokeStyle=flash?'#fff':col;ctx.lineWidth=w;ctx.stroke();
+    ctx.strokeStyle=flash?'rgba(255,255,255,.8)':'rgba(255,238,211,.34)';ctx.lineWidth=Math.max(1.2*S,w*.18);ctx.stroke();
   }
-  // Nódulos redondeados en los pliegues de las cadenas, como en la micrografía de referencia.
-  for(let i=0;i<46;i++){
-    const a=i*2.399+t*.018,q=.13+.69*((i*11)%47)/46;
-    const x=Math.cos(a)*q*r*.88,y=Math.sin(a)*q*r*.82,size=r*(.035+.025*(i%4)/3);
-    const bead=ctx.createRadialGradient(x-size*.35,y-size*.45,1,x,y,size*1.5);
-    bead.addColorStop(0,flash?'#fff':'#ffe09a');bead.addColorStop(.42,flash?'#fff':(i%3===0?'#ff9a34':i%3===1?'#36d2c8':'#a99bd4'));bead.addColorStop(1,flash?'#fff':'rgba(35,25,54,.8)');
-    ctx.fillStyle=bead;ctx.beginPath();ctx.arc(x,y,size*1.5,0,Math.PI*2);ctx.fill();
+  const beadColors=['#ff9a38','#32d1c7','#b5a5d5','#f27d31','#27bcb8','#9688c2'];
+  for(let i=0;i<32;i++){
+    const a=i*2.399963,q=.12+.73*((i*13)%37)/36,x=Math.cos(a)*q*r*.88,y=Math.sin(a)*q*r*.78,z=r*(.026+.012*(i%3));
+    ctx.fillStyle=flash?'#fff':beadColors[i%beadColors.length];ctx.beginPath();ctx.arc(x,y,z*1.55,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=flash?'rgba(255,255,255,.9)':'rgba(255,239,213,.48)';ctx.beginPath();ctx.arc(x-z*.28,y-z*.32,z*.48,0,Math.PI*2);ctx.fill();
   }
-  ctx.restore();
-  // Brillo especular y borde de la esfera.
-  ctx.globalAlpha=.34;ctx.strokeStyle='#effff8';ctx.lineWidth=2.2*S;ctx.beginPath();ctx.ellipse(-r*.27,-r*.49,r*.37,r*.14,-.48,Math.PI,Math.PI*2);ctx.stroke();
-  ctx.globalAlpha=1;ctx.strokeStyle=flash?'#fff':'#18233a';ctx.lineWidth=2.7*S;ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.stroke();ctx.restore();
+  ctx.restore();ctx.globalAlpha=.28;ctx.strokeStyle='#effff8';ctx.lineWidth=2*S;
+  ctx.beginPath();ctx.ellipse(-r*.27,-r*.49,r*.37,r*.14,-.48,Math.PI,Math.PI*2);ctx.stroke();
+  ctx.globalAlpha=1;ctx.strokeStyle=flash?'#fff':'#18233a';ctx.lineWidth=2.5*S;ctx.beginPath();ctx.arc(0,0,r*.96,0,Math.PI*2);ctx.stroke();ctx.restore();
   ctx.save();ctx.fillStyle='#d7fff3';ctx.font='900 '+Math.max(12,Math.round(15*S))+'px system-ui,Arial,sans-serif';ctx.textAlign='center';ctx.fillText(BNAME.dengue,v.x,v.y-r*1.25);ctx.restore();
 }
 function drawVariolaBoss(v){
@@ -5168,7 +5162,7 @@ function renderSettings(){
     swRow('perf','📊 Modo Rendimiento',!!(CUST.perf))+
     swRow('vsync','🖥️ Sincronización vertical (VSync)',!!(CUST.vsync))+
     (fsStandalone()?'':swRow('fs','⛶ Pantalla completa',!!(fsOn())))+
-    '<button data-s="shaders">✨ Shaders: '+shLabel()+(window.SoapCoreFailed?' (no disponible en este navegador)':'')+'</button>'+
+    '<div class="swrow shader-row"><button type="button" data-s="shader-open" class="shader-label">✨ Shaders'+(window.SoapCoreFailed?' (no disponible en este navegador)':'')+'</button><button type="button" data-sh="1" role="switch" aria-checked="'+(CUST.sh.on?'true':'false')+'" class="shader-switch"><span class="pill'+(CUST.sh.on?' on':'')+'"><i></i></span></button></div>'+
     swRow('acc','👁️ Alto contraste / contornos',!!(CUST.acc))+
     '<button data-s="diag">🩺 Diagnóstico del juego</button>'+
     '<p style="font-size:14px">Con VSync activado, el juego dibuja al ritmo de actualización de la pantalla. Desactivado, intenta dibujar sin esperar al siguiente refresco; el navegador y la pantalla todavía pueden limitar la presentación.</p>'+
@@ -5248,7 +5242,7 @@ document.getElementById('setbody').onclick=e=>{const b=e.target.closest('button'
     else if(s=='exit'){exitToMenu()}
     else if(s=='keys'){KTAB='kb';renderKeys()}
     else if(s=='fs'){toggleFullscreen()}
-    else if(s=='shaders'){renderShaders()}
+    else if(s=='shader-open'){renderShaders()}
     else if(s=='perf'){CUST.perf=!CUST.perf;syncPerformanceMode();saveCust();renderSettings()}
     else if(s=='vsync'){CUST.vsync=CUST.vsync===false;saveCust();renderSettings()}
     else if(s=='sfx'){CUST.sfx=CUST.sfx===false;saveCust();applyAudioLevels();renderAudioSettings();if(CUST.sfx)sfxPlay('pickup')}
@@ -5267,7 +5261,7 @@ document.getElementById('setbody').onclick=e=>{const b=e.target.closest('button'
 };
 document.getElementById('setbody').addEventListener('input',e=>{const k=e.target.dataset.audio;if(!k)return;const v=Math.max(0,Math.min(100,Number(e.target.value)||0))/100;CUST[k]=v;const out=document.getElementById(k==='sfxVolume'?'sfxVolLabel':'musicVolLabel');if(out)out.textContent=Math.round(v*100)+'%';saveCust();applyAudioLevels()});
 document.getElementById('setClose').onclick=closeSettings;document.getElementById('gear').onclick=openSettings;
-function shSave(){saveCust();resize();fxRender();renderShaders()}
+function shSave(){saveCust();resize();fxRender();if(SETVIEW==='main')renderSettings();else renderShaders()}
 function shToggle(){const sh=CUST.sh;sh.on=!sh.on;if(sh.on&&!shAnyLevel())Object.assign(sh.v,SH_PRESETS[1][1]);shSave()}
 function shPreset(i){const sh=CUST.sh,p=SH_PRESETS[i];if(!p)return;for(const [k] of SH_FX)sh.v[k]=p[1][k]||0;sh.on=i>0;shSave()}
 function shCycle(k){const sh=CUST.sh;if(!(k in sh.v))return;sh.v[k]=(sh.v[k]+1)%SH_LV.length;if(sh.v[k]>0)sh.on=true;shSave()}
